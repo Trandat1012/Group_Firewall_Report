@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${formTitle} + ' - PulseFit'">PT - PulseFit</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('trainers')}"></aside>
+  <main class="app-main">
+    <header class="content-header compact">
+      <div><a class="back-link" th:href="${backUrl}">← Quay lại</a><h1 th:text="${formTitle}">Huấn luyện viên</h1><p th:text="${isEditing ? 'Cập nhật thông tin hồ sơ và tài khoản đăng nhập của PT.' : 'Hệ thống tự tạo mật khẩu tạm và gửi đến email của PT.'}">Thông tin PT</p></div>
+    </header>
+
+    <form class="member-form" th:action="${formAction}" th:object="${trainerForm}" method="post" enctype="multipart/form-data">
+      <div th:if="${#fields.hasGlobalErrors()}" class="alert alert--error">
+        <span th:each="error : ${#fields.globalErrors()}" th:text="${error}"></span>
+      </div>
+      <section class="form-section">
+        <div class="form-section__heading"><h2>Thông tin PT</h2><p>Các trường có dấu * là bắt buộc.</p></div>
+        <div class="avatar-upload">
+          <div class="avatar-preview">
+            <img th:if="${trainerForm.avatarUrl != null and !trainerForm.avatarUrl.isBlank()}" th:src="${trainerForm.avatarUrl}" alt="Ảnh PT">
+            <span th:unless="${trainerForm.avatarUrl != null and !trainerForm.avatarUrl.isBlank()}">Ảnh</span>
+          </div>
+          <div><label for="avatar">Ảnh đại diện <small>(không bắt buộc)</small></label><input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp"><p>JPG, PNG hoặc WEBP, tối đa 5 MB.</p></div>
+          <input type="hidden" th:field="*{avatarUrl}">
+        </div>
+        <div class="form-grid">
+          <label class="form-field span-2"><span>Họ và tên *</span><input th:field="*{fullName}" maxlength="120" placeholder="Nguyễn Văn An" required><small th:errors="*{fullName}"></small></label>
+          <label class="form-field"><span>Số điện thoại đăng nhập *</span><input th:field="*{phone}" type="tel" inputmode="tel" pattern="[0-9+]{9,15}" maxlength="15" placeholder="0901234567" required><small th:errors="*{phone}"></small></label>
+          <label class="form-field"><span>Email nhận mật khẩu *</span><input th:field="*{email}" type="email" maxlength="255" placeholder="trainer@example.com" required><small th:errors="*{email}"></small></label>
+          <label class="form-field"><span>Ngày vào làm *</span><input th:field="*{hireDate}" type="date" required><small th:errors="*{hireDate}"></small></label>
+          <label class="form-field span-2"><span>Chuyên môn *</span><input th:field="*{specialization}" maxlength="255" placeholder="Tăng cơ, giảm mỡ, phục hồi chấn thương" required><small th:errors="*{specialization}"></small></label>
+          <label class="form-field"><span>Số năm kinh nghiệm *</span><input th:field="*{experienceYears}" type="number" min="0" max="80" required><small th:errors="*{experienceYears}"></small></label>
+          <label class="form-field"><span>Chứng chỉ <em>Không bắt buộc</em></span><input th:field="*{certificate}" maxlength="500" placeholder="NASM, ACE..."><small th:errors="*{certificate}"></small></label>
+          <label class="form-field span-2"><span>Giới thiệu <em>Không bắt buộc</em></span><textarea th:field="*{biography}" rows="4" maxlength="2000" placeholder="Giới thiệu ngắn về kinh nghiệm và phong cách huấn luyện"></textarea><small th:errors="*{biography}"></small></label>
+        </div>
+      </section>
+      <div class="form-actions"><a class="secondary-link" th:href="${basePath + '/trainers'}">Hủy</a><button class="primary-button" type="submit" th:text="${isEditing ? 'Lưu thay đổi' : 'Tạo tài khoản PT'}">Lưu hồ sơ</button></div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

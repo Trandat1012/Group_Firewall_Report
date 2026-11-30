@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${detail != null ? 'Chi tiết lịch ' + detail.bookingCode() + ' - PulseFit' : 'Chi tiết lịch PT - PulseFit'}">
+    Chi tiết lịch PT - PulseFit
+  </title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('schedule')}"></aside>
+  <main class="app-main">
+
+    <header class="content-header compact">
+      <div>
+        <a class="back-link" th:href="${backUrl}">&#8592; Quay lại danh sách lịch</a>
+        <span class="eyebrow">Tra cứu lịch tập (Chỉ xem)</span>
+        <h1>Chi tiết lịch PT</h1>
+      </div>
+    </header>
+
+    <div th:if="${errorMessage}" class="alert alert--error" th:text="${errorMessage}"></div>
+
+    <section class="member-profile-card" th:if="${detail != null}">
+      <div class="profile-heading" style="justify-content: space-between; flex-wrap: wrap;">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 4px;">Mã lịch PT</span>
+          <h2 th:text="${detail.bookingCode()}">PTB-00000000</h2>
+          <p style="margin-bottom: 0; font-size: 12px;" th:text="'ID hệ thống: ' + ${detail.bookingId()}">UUID</p>
+        </div>
+        <div class="profile-badges">
+          <span class="status-badge"
+                th:classappend="' ' + ${detail.statusCss()}"
+                th:text="${detail.statusLabel()}">Trạng thái</span>
+        </div>
+      </div>
+
+      <!-- 13 thông tin chuẩn theo Use Case AD-04 (Mục 3) -->
+      <dl class="profile-details">
+        <div>
+          <dt>Mã lịch PT</dt>
+          <dd th:text="${detail.bookingCode()}">PTB-00000000</dd>
+        </div>
+        <div>
+          <dt>Trạng thái lịch</dt>
+          <dd>
+            <span class="status-badge"
+                  th:classappend="' ' + ${detail.statusCss()}"
+                  th:text="${detail.statusLabel()}">Trạng thái</span>
+          </dd>
+        </div>
+
+        <div>
+          <dt>Tên Member</dt>
+          <dd th:text="${detail.memberName()}">Nguyễn Văn A</dd>
+        </div>
+        <div>
+          <dt>Mã Member</dt>
+          <dd th:text="${detail.memberCode()}">MEM-000000000000</dd>
+        </div>
+
+        <div>
+          <dt>Tên PT</dt>
+          <dd th:text="${detail.trainerName()}">Trần Văn B</dd>
+        </div>
+        <div>
+          <dt>Mã PT</dt>
+          <dd th:text="${detail.trainerCode()}">PT-00000000</dd>
+        </div>
+
+        <div>
+          <dt>Ngày tập</dt>
+          <dd th:text="${#temporals.format(detail.trainingDate(), 'dd/MM/yyyy')}">01/10/2026</dd>
+        </div>
+        <div>
+          <dt>Thời điểm đặt lịch</dt>
+          <dd th:text="${detail.bookedAt() != null ? #temporals.format(detail.bookedAt(), 'dd/MM/yyyy HH:mm') : '—'}">
+            01/10/2026 07:30
+          </dd>
+        </div>
+
+        <div>
+          <dt>Thời gian bắt đầu</dt>
+          <dd th:text="${#temporals.format(detail.startTime(), 'HH:mm')}">08:00</dd>
+        </div>
+        <div>
+          <dt>Thời gian kết thúc</dt>
+          <dd th:text="${#temporals.format(detail.endTime(), 'HH:mm')}">09:00</dd>
+        </div>
+
+        <div>
+          <dt>Thời điểm xác nhận</dt>
+          <dd th:text="${detail.confirmedAt() != null ? #temporals.format(detail.confirmedAt(), 'dd/MM/yyyy HH:mm') : '—'}">
+            —
+          </dd>
+        </div>
+        <div>
+          <dt th:text="${detail.rejectedInsteadOfCancelled() ? 'Thời điểm hủy (PT từ chối)' : 'Thời điểm hủy'}">
+            Thời điểm hủy
+          </dt>
+          <dd th:text="${detail.cancelledAt() != null ? #temporals.format(detail.cancelledAt(), 'dd/MM/yyyy HH:mm') : '—'}">
+            —
+          </dd>
+        </div>
+
+        <div class="span-2">
+          <dt th:text="${detail.rejectedInsteadOfCancelled() ? 'Lý do hủy (PT từ chối)' : 'Lý do hủy'}">
+            Lý do hủy
+          </dt>
+          <dd style="white-space: pre-wrap;"
+              th:text="${detail.cancelReason() != null ? detail.cancelReason() : '—'}">—</dd>
+        </div>
+      </dl>
+
+      <div class="package-detail-actions" style="border-top: 1px solid var(--border); padding-top: 20px;">
+        <a class="secondary-button" th:href="${backUrl}">&#8592; Quay lại danh sách lịch</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

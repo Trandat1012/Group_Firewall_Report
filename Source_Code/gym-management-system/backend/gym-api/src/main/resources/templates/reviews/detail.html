@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chi tiết đánh giá PT - PulseFit</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="app-page"><div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('trainer-reviews')}"></aside>
+  <main class="app-main">
+    <header class="content-header compact"><div><a class="back-link" th:href="@{/admin/trainer-reviews}">← Danh sách đánh giá PT</a><h1>Chi tiết đánh giá PT</h1></div></header>
+    <div class="alert alert--error" th:if="${errorMessage != null}" th:text="${errorMessage}">Không thể tải đánh giá.</div>
+    <section class="review-detail-card" th:if="${review != null}">
+      <div class="review-detail-heading"><div class="profile-avatar"><img th:if="${review.trainerAvatarUrl() != null and !review.trainerAvatarUrl().isBlank()}" th:src="${review.trainerAvatarUrl()}" alt=""><span th:unless="${review.trainerAvatarUrl() != null and !review.trainerAvatarUrl().isBlank()}" th:text="${#strings.substring(review.trainerName(), 0, 1)}">P</span></div><div><span class="eyebrow">Huấn luyện viên được đánh giá</span><h2 th:text="${review.trainerName()}">PT</h2><p th:text="${'Đánh giá bởi ' + review.memberName() + ' • ' + review.memberPhone()}">Hội viên</p></div></div>
+      <div class="review-detail-rating"><span class="review-stars"><span th:each="star : ${#numbers.sequence(1, 5)}" th:text="${star <= review.ratingStars() ? '★' : '☆'}">★</span></span><strong th:text="${review.ratingStars() + ' / 5 điểm'}">5 / 5 điểm</strong><small th:text="${#temporals.format(review.createdAt(), 'dd/MM/yyyy HH:mm')}">01/10/2026 08:00</small></div>
+      <div class="review-comment"><span>Phản hồi của hội viên</span><p th:if="${review.comment() != null and !review.comment().isBlank()}" th:text="${review.comment()}">Nội dung phản hồi</p><p th:unless="${review.comment() != null and !review.comment().isBlank()}" class="is-empty">Hội viên không để lại nội dung phản hồi.</p></div>
+    </section>
+  </main>
+</div></body></html>

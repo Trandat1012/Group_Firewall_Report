@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chi tiết gói tập - PulseFit</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('packages')}"></aside>
+  <main class="app-main">
+    <header class="content-header compact">
+      <div>
+        <a class="back-link package-back-link" th:href="@{/{portal}/packages(portal=${portal})}">← Danh sách gói tập</a>
+        <h1 th:text="${packageItem != null ? packageItem.name() : 'Không tìm thấy gói tập'}">Gói tập</h1>
+        <p>Kiểm tra thông tin, chỉnh sửa quyền lợi hoặc thay đổi trạng thái kinh doanh.</p>
+      </div>
+    </header>
+
+    <div th:if="${successMessage}" class="alert alert--success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert--error" th:text="${errorMessage}"></div>
+
+    <section class="package-detail-card" th:if="${packageItem != null}">
+      <div class="package-detail-heading">
+        <div>
+          <span class="eyebrow" th:text="${packageItem.packageCode()}">VIP-12M</span>
+          <h2 th:text="${packageItem.name()}">Gói VIP</h2>
+        </div>
+        <span class="status-badge" th:classappend="${packageItem.status() == 'ACTIVE' ? ' status-active' : ' status-inactive'}"
+              th:text="${packageStatusLabels[packageItem.status()]}">Đang kinh doanh</span>
+      </div>
+
+      <dl class="profile-details">
+        <div><dt>Thời hạn</dt><dd th:text="${packageItem.durationDays() + ' ngày'}">365 ngày</dd></div>
+        <div><dt>Giá bán</dt><dd th:text="${#numbers.formatDecimal(packageItem.price(), 0, 'COMMA', 0, 'POINT') + ' VNĐ'}">19,990,000 VNĐ</dd></div>
+        <div><dt>Buổi PT đi kèm</dt><dd th:text="${packageItem.ptSessionsIncluded() + ' buổi'}">120 buổi</dd></div>
+        <div><dt>Ngày tạo</dt><dd th:text="${#temporals.format(packageItem.createdAt(), 'dd/MM/yyyy HH:mm')}">06/10/2026</dd></div>
+        <div class="span-2"><dt>Mô tả</dt><dd th:text="${packageItem.description()}">Mô tả gói tập</dd></div>
+      </dl>
+
+      <div class="package-detail-actions" th:if="${isAdmin}">
+        <a class="primary-button" th:href="@{/{portal}/packages/{id}/edit(portal=${portal},id=${packageItem.id()})}">Chỉnh sửa</a>
+        <form th:action="@{/{portal}/packages/{id}/status(portal=${portal},id=${packageItem.id()})}" method="post">
+          <input type="hidden" name="status" th:value="${packageItem.status() == 'ACTIVE' ? 'INACTIVE' : 'ACTIVE'}">
+          <button type="submit" th:class="${packageItem.status() == 'ACTIVE' ? 'danger-button' : 'secondary-button'}"
+                  th:text="${packageItem.status() == 'ACTIVE' ? 'Tạm ngưng' : 'Mở bán'}">Tạm ngưng</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

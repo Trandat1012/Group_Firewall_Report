@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xem lịch PT - PulseFit</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <style>
+    /* ── Schedule-specific styles ─────────────────────────── */
+    .schedule-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .schedule-nav { display: flex; align-items: center; gap: 8px; }
+    .nav-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 38px; padding: 0 16px; border: 1px solid var(--border);
+      border-radius: 10px; background: #fff; color: #42495b;
+      font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .nav-btn:hover { background: #f4f6fb; border-color: var(--primary); color: var(--primary); }
+    .nav-btn.today-btn { background: #f8faff; border-color: #d2e0fd; color: var(--primary); }
+    .nav-period { font-size: 16px; font-weight: 800; color: #202638; min-width: 220px; text-align: center; }
+
+    .view-toggle { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+    .view-toggle a {
+      padding: 8px 18px; font-size: 13px; font-weight: 700; text-decoration: none;
+      color: #64748b; background: #fff; transition: all .15s;
+    }
+    .view-toggle a:first-child { border-right: 1px solid var(--border); }
+    .view-toggle a.active { background: var(--primary); color: #fff; }
+
+    /* Filters row */
+    .schedule-filters {
+      display: flex; align-items: flex-end; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+      padding: 16px; border: 1px solid var(--border); border-radius: 13px; background: #fff;
+    }
+    .schedule-filters .filter-group {
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .schedule-filters .filter-group label {
+      font-size: 11px; font-weight: 700; color: #6b7490; text-transform: uppercase; letter-spacing: .04em;
+    }
+    .schedule-filters select,
+    .schedule-filters input[type="text"],
+    .schedule-filters input[type="date"] {
+      height: 42px; padding: 0 12px; border: 1px solid var(--border);
+      border-radius: 10px; background: #fff; color: #252b3c; font-size: 13px; font-weight: 600;
+      outline: none;
+    }
+    .schedule-filters select { min-width: 195px; }
+    .schedule-filters input[type="text"] { min-width: 230px; }
+    .schedule-filters select:focus,
+    .schedule-filters input:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(23,104,247,.1);
+    }
+    .schedule-filters .filter-actions {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .filter-btn {
+      height: 42px; padding: 0 18px; border: none; border-radius: 10px;
+      background: var(--primary); color: #fff; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: background .15s;
+    }
+    .filter-btn:hover { background: var(--primary-dark); }
+    .reset-btn {
+      display: inline-flex; align-items: center; height: 42px; padding: 0 14px;
+      color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none;
+    }
+    .reset-btn:hover { color: #252b3c; }
+
+    /* Schedule summary */
+    .schedule-stats {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-bottom: 24px; overflow: hidden; border: 1px solid var(--border);
+      border-radius: 13px; background: #fff;
+    }
+    .stat-chip {
+      display: grid; gap: 5px; padding: 15px 18px; color: var(--muted);
+      font-size: 12px; font-weight: 650; border-right: 1px solid var(--border);
+    }
+    .stat-chip:last-child { border-right: 0; }
+    .stat-chip strong { color: #202638; font-size: 22px; line-height: 1; }
+    .stat-chip.confirm strong { color: #14804a; }
+    .stat-chip.pending strong { color: #b45309; }
+
+    /* Weekly grid */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--day-count, 7), minmax(150px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+    }
+    .day-col {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .day-header {
+      text-align: center; padding: 12px 8px;
+      border-radius: 12px; background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(32,38,56,.03);
+      position: sticky; top: 0; z-index: 2;
+    }
+    .day-header.today {
+      background: #f0f4ff; border-color: #a5bffa;
+    }
+    .day-header .day-name {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      color: #6b7490; letter-spacing: .04em;
+    }
+    .day-header .day-date {
+      font-size: 20px; font-weight: 800; color: #202638; line-height: 1.2; margin-top: 2px;
+    }
+    .day-header.today .day-date { color: var(--primary); }
+    .day-body { display: flex; flex-direction: column; gap: 10px; }
+
+    /* Trainer group within a day */
+    .trainer-group {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(32,38,56,.03);
+    }
+    .trainer-group-header {
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+      background: #f8f9fc; border-bottom: 1px solid var(--border);
+    }
+    .trainer-avatar-sm {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; overflow: hidden; flex-shrink: 0;
+    }
+    .trainer-avatar-sm img { width: 100%; height: 100%; object-fit: cover; }
+    .trainer-name-sm { font-size: 12px; font-weight: 700; color: #202638; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .slot-count { margin-left: auto; font-size: 11px; color: #6b7490; font-weight: 600; }
+
+    /* Booking slot card */
+    .booking-slot {
+      display: block; padding: 10px 12px; border-bottom: 1px solid #f1f3f9;
+      text-decoration: none; color: inherit; cursor: pointer;
+      transition: background .15s;
+    }
+    .booking-slot:last-child { border-bottom: none; }
+    .booking-slot:hover { background: #f3f7ff; }
+    .slot-time {
+      font-size: 12px; font-weight: 750; color: var(--primary); margin-bottom: 4px;
+    }
+    .slot-member {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .member-avatar-xs {
+      width: 24px; height: 24px; border-radius: 50%; background: #e0e7ff;
+      color: #4f46e5; display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; overflow: hidden; flex-shrink: 0;
+    }
+    .member-avatar-xs img { width: 100%; height: 100%; object-fit: cover; }
+    .slot-member-name { font-size: 12px; font-weight: 650; color: #202638; }
+    .slot-member-phone { font-size: 11px; color: #6b7490; }
+    .slot-badge {
+      display: inline-block; margin-top: 5px; padding: 2px 8px;
+      border-radius: 12px; font-size: 10px; font-weight: 700;
+    }
+    .slot-badge.status-active    { background: #edfaf4; color: #14804a; }
+    .slot-badge.status-pending   { background: #fff8ec; color: #b45309; }
+    .slot-badge.status-completed { background: #f3f4f6; color: #374151; }
+    .slot-badge.status-inactive  { background: #fef2f2; color: #b91c1c; }
+
+    /* Daily / Range view table */
+    .daily-table { width: 100%; border-collapse: collapse; }
+    .daily-table th {
+      padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 700;
+      color: #6b7490; border-bottom: 1px solid var(--border); white-space: nowrap; background: #fafbff;
+    }
+    .daily-table td {
+      padding: 12px 16px; font-size: 13px;
+      border-bottom: 1px solid #f1f3f9; vertical-align: middle;
+    }
+    .daily-table tr:last-child td { border-bottom: none; }
+    .daily-table tr:hover td { background: #fafbff; }
+
+    .range-day-badge {
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 8px;
+      background: #eef4ff; color: var(--primary); font-size: 12px; font-weight: 800;
+    }
+
+    .empty-day {
+      text-align: center; padding: 36px 8px; color: #9ca3af; font-size: 13px;
+      background: #fff; border: 1px dashed var(--border); border-radius: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .schedule-grid { grid-template-columns: repeat(var(--day-count, 7), minmax(130px, 1fr)); }
+      .schedule-toolbar { flex-direction: column; align-items: stretch; }
+      .schedule-nav { justify-content: center; }
+      .view-toggle { align-self: center; }
+      .schedule-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-chip:nth-child(2) { border-right: 0; }
+      .stat-chip:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('schedule')}"></aside>
+  <main class="app-main">
+
+    <!-- Header -->
+    <header class="content-header">
+      <div>
+        <span class="eyebrow">Tra cứu lịch tập (Chỉ xem)</span>
+        <h1>Xem lịch PT</h1>
+        <p>Theo dõi các lịch tập đã được đặt giữa Hội viên và PT trong hệ thống. Bấm vào từng lịch để xem chi tiết.</p>
+      </div>
+    </header>
+
+    <div th:if="${errorMessage}" class="alert alert--error" th:text="${errorMessage}"></div>
+
+    <!-- Filters row -->
+    <form class="schedule-filters" method="get" th:action="@{/admin/schedule}">
+      <input type="hidden" name="view" th:value="${view == 'range' ? 'week' : view}">
+
+      <div class="filter-group">
+        <label for="keywordInput">Tìm PT (Tên / Mã PT)</label>
+        <input id="keywordInput" type="text" name="keyword" th:value="${keyword}"
+               placeholder="VD: Nguyễn Văn A hoặc PT-...">
+      </div>
+
+      <div class="filter-group">
+        <label for="trainerSelect">Huấn luyện viên</label>
+        <select id="trainerSelect" name="trainerId">
+          <option value="">-- Tất cả huấn luyện viên --</option>
+          <option th:each="trainer : ${trainers}"
+                  th:value="${trainer.id()}"
+                  th:text="${trainer.fullName() + ' (' + trainer.employeeCode() + ')'}"
+                  th:selected="${trainer.id() == selectedTrainerId}">
+          </option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="statusSelect">Trạng thái</label>
+        <select id="statusSelect" name="status">
+          <option value="">-- Tất cả trạng thái --</option>
+          <option value="CONFIRMED" th:selected="${selectedStatus == 'CONFIRMED'}">Đã xác nhận</option>
+          <option value="PENDING" th:selected="${selectedStatus == 'PENDING'}">Chờ xác nhận</option>
+          <option value="COMPLETED" th:selected="${selectedStatus == 'COMPLETED'}">Hoàn thành</option>
+          <option value="CANCELLED_BY_MEMBER" th:selected="${selectedStatus == 'CANCELLED_BY_MEMBER'}">Hội viên hủy</option>
+          <option value="CANCELLED_BY_TRAINER" th:selected="${selectedStatus == 'CANCELLED_BY_TRAINER'}">PT hủy</option>
+          <option value="REJECTED" th:selected="${selectedStatus == 'REJECTED'}">Đã từ chối</option>
+          <option value="EXPIRED" th:selected="${selectedStatus == 'EXPIRED'}">Đã hết hạn</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="dateInput">Ngày tập</label>
+        <input id="dateInput" type="date" name="date" th:value="${currentDateStr}">
+      </div>
+
+      <div class="filter-group">
+        <label for="fromDateInput">Từ ngày</label>
+        <input id="fromDateInput" type="date" name="fromDate" th:value="${fromDateStr}">
+      </div>
+
+      <div class="filter-group">
+        <label for="toDateInput">Đến ngày</label>
+        <input id="toDateInput" type="date" name="toDate" th:value="${toDateStr}">
+      </div>
+
+      <div class="filter-actions">
+        <button type="submit" class="filter-btn">Lọc lịch</button>
+        <a th:href="@{/admin/schedule(view=${view == 'range' ? 'week' : view})}" class="reset-btn">Đặt lại</a>
+      </div>
+    </form>
+
+    <!-- Toolbar: navigation + view toggle -->
+    <div class="schedule-toolbar">
+
+      <!-- Week nav -->
+      <div class="schedule-nav" th:if="${view == 'week'}">
+        <a class="nav-btn"
+           th:href="@{/admin/schedule(view='week', date=${prevWeek}, keyword=${keyword}, trainerId=${selectedTrainerId}, status=${selectedStatus})}">&#8592; Tuần trước</a>
+        <span class="nav-period"
+              th:text="${schedule != null ? #temporals.format(schedule.weekStart(), 'dd/MM') + ' – ' + #temporals.format(schedule.weekEnd(), 'dd/MM/yyyy') : ''}">
+        </span>
+        <a class="nav-btn"
+           th:href="@{/admin/schedule(view='week', date=${nextWeek}, keyword=${keyword}, trainerId=${selectedTrainerId}, status=${selectedStatus})}">Tuần sau &#8594;</a>
+      </div>
+
+      <!-- Day nav -->
+      <div class="schedule-nav" th:if="${view == 'day'}">
+        <a class="nav-btn"
+           th:href="@{/admin/schedule(view='day', date=${prevDay}, keyword=${keyword}, trainerId=${selectedTrainerId}, status=${selectedStatus})}">&#8592; Ngày trước</a>
+        <span class="nav-period"
+              th:text="${schedule != null and schedule.days() != null and !schedule.days().isEmpty() ? #temporals.format(schedule.days().get(0), 'EEEE, dd/MM/yyyy') : ''}">
+        </span>
+        <a class="nav-btn"
+           th:href="@{/admin/schedule(view='day', date=${nextDay}, keyword=${keyword}, trainerId=${selectedTrainerId}, status=${selectedStatus})}">Ngày sau &#8594;</a>
+      </div>
+
+      <!-- Range label -->
+      <div class="schedule-nav" th:if="${view == 'range'}">
+        <span class="nav-period"
+              th:text="${'Khoảng lọc: ' + (!#strings.isEmpty(fromDateStr) ? fromDateStr : 'Từ đầu') + ' → ' + (!#strings.isEmpty(toDateStr) ? toDateStr : 'Hiện tại')}">
+        </span>
+      </div>
+
+      <!-- Today & View toggle -->
+      <div style="display:flex; align-items:center; gap:10px; margin-left:auto;">
+        <a class="nav-btn today-btn"
+           th:href="@{/admin/schedule(view=${view == 'range' ? 'day' : view}, date=${todayStr}, keyword=${keyword}, trainerId=${selectedTrainerId}, status=${selectedStatus})}">Hôm nay</a>
+
+        <div class="view-toggle">
+          <a th:href="@{/admin/schedule(view='week', date=${currentDateStr}, keyword=${keyword}, trainerId=${selectedTrainerId}, status=${selectedStatus})}"
+             th:classappend="${view == 'week'} ? ' active'">Xem Tuần</a>
+          <a th:href="@{/admin/schedule(view='day', date=${currentDateStr}, keyword=${keyword}, trainerId=${selectedTrainerId}, status=${selectedStatus})}"
+             th:classappend="${view == 'day'} ? ' active'">Xem Ngày</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schedule summary -->
+    <div class="schedule-stats" th:if="${schedule != null}">
+      <span class="stat-chip total">
+        Tổng lịch dạy <strong th:text="${schedule.totalBookings()}">0</strong>
+      </span>
+      <span class="stat-chip confirm">
+        Đã xác nhận <strong th:text="${schedule.totalConfirmed()}">0</strong>
+      </span>
+      <span class="stat-chip pending">
+        Chờ xác nhận <strong th:text="${schedule.totalPending()}">0</strong>
+      </span>
+      <span class="stat-chip done">
+        Đã hoàn thành <strong th:text="${schedule.totalCompleted()}">0</strong>
+      </span>
+    </div>
+
+    <!-- ══ WEEKLY GRID VIEW ════════════════════════════════════════════════ -->
+    <div th:if="${view == 'week' and schedule != null}">
+      <div class="schedule-grid"
+           th:style="'--day-count: ' + ${schedule.columns().size()}">
+
+        <div class="day-col" th:each="col : ${schedule.columns()}">
+
+          <!-- Day header -->
+          <div class="day-header" th:classappend="${col.isToday()} ? ' today'">
+            <div class="day-name" th:text="${col.dayLabel()}">T2</div>
+            <div class="day-date" th:text="${col.dateLabel()}">01/10</div>
+          </div>
+
+          <!-- Day body -->
+          <div class="day-body">
+            <!-- Empty state -->
+            <div class="empty-day"
+                 th:if="${col.trainerRows() == null or col.trainerRows().isEmpty()}">
+              Không có lịch dạy
+            </div>
+
+            <!-- Trainer groups -->
+            <div class="trainer-group"
+                 th:each="trainerRow : ${col.trainerRows()}">
+
+              <div class="trainer-group-header">
+                <div class="trainer-avatar-sm">
+                  <img th:if="${trainerRow.trainerAvatarUrl() != null and !trainerRow.trainerAvatarUrl().isBlank()}"
+                       th:src="${trainerRow.trainerAvatarUrl()}" alt="" loading="lazy" decoding="async">
+                  <span th:unless="${trainerRow.trainerAvatarUrl() != null and !trainerRow.trainerAvatarUrl().isBlank()}"
+                        th:text="${#strings.substring(trainerRow.trainerName(), 0, 1)}">P</span>
+                </div>
+                <span class="trainer-name-sm" th:text="${trainerRow.trainerName()}">PT</span>
+                <span class="slot-count"
+                      th:text="${trainerRow.slots().size() + ' buổi'}">1 buổi</span>
+              </div>
+
+              <!-- Slots (click to view details) -->
+              <a class="booking-slot"
+                 th:each="slot : ${trainerRow.slots()}"
+                 th:href="@{/admin/schedule/{id}(id=${slot.bookingId()}, back=${currentScheduleUrl})}"
+                 title="Bấm để xem chi tiết lịch PT">
+                <div class="slot-time"
+                     th:text="${#temporals.format(slot.startTime(), 'HH:mm') + ' – ' + #temporals.format(slot.endTime(), 'HH:mm')}">
+                  07:00 – 08:00
+                </div>
+                <div class="slot-member">
+                  <div class="member-avatar-xs">
+                    <img th:if="${slot.memberAvatarUrl() != null and !slot.memberAvatarUrl().isBlank()}"
+                         th:src="${slot.memberAvatarUrl()}" alt="" loading="lazy" decoding="async">
+                    <span th:unless="${slot.memberAvatarUrl() != null and !slot.memberAvatarUrl().isBlank()}"
+                          th:text="${#strings.substring(slot.memberName(), 0, 1)}">M</span>
+                  </div>
+                  <div>
+                    <div class="slot-member-name" th:text="${slot.memberName()}">Hội viên</div>
+                    <div class="slot-member-phone" th:text="${slot.memberPhone()}">0901...</div>
+                  </div>
+                </div>
+                <span class="slot-badge"
+                      th:classappend="${slot.statusCss()}"
+                      th:text="${slot.statusLabel()}">Trạng thái</span>
+              </a>
+
+            </div><!-- /trainer-group -->
+          </div><!-- /day-body -->
+        </div><!-- /day-col -->
+      </div><!-- /schedule-grid -->
+    </div>
+
+    <!-- ══ DAILY & DATE-RANGE TABLE VIEW ═══════════════════════════════════ -->
+    <div th:if="${(view == 'day' or view == 'range') and schedule != null}">
+      <section class="table-card">
+
+        <div class="empty-state"
+             th:if="${schedule.columns() == null or schedule.columns().isEmpty()}"
+             style="padding: 48px; text-align:center; color:#9ca3af;">
+          Không có lịch PT nào phù hợp với điều kiện lọc đã chọn.
+        </div>
+
+        <th:block th:if="${schedule.columns() != null and !schedule.columns().isEmpty()}">
+          <th:block th:each="col : ${schedule.columns()}">
+
+            <!-- Empty state for single day mode -->
+            <div class="empty-state"
+                 th:if="${col.trainerRows() == null or col.trainerRows().isEmpty()}"
+                 style="padding: 48px; text-align:center; color:#9ca3af;">
+              Không có lịch dạy nào trong ngày này.
+            </div>
+
+            <!-- Table per trainer group -->
+            <th:block th:each="trainerRow : ${col.trainerRows()}">
+              <div class="table-summary" style="display:flex; align-items:center; gap:10px; background:#fcfdfe; flex-wrap:wrap;">
+                <span class="range-day-badge" th:if="${view == 'range'}"
+                      th:text="${col.dayLabel() + ', ' + #temporals.format(col.date(), 'dd/MM/yyyy')}">Thứ Hai, 01/10/2026</span>
+                <div class="trainer-avatar-sm">
+                  <img th:if="${trainerRow.trainerAvatarUrl() != null and !trainerRow.trainerAvatarUrl().isBlank()}"
+                       th:src="${trainerRow.trainerAvatarUrl()}" alt="" loading="lazy" decoding="async">
+                  <span th:unless="${trainerRow.trainerAvatarUrl() != null and !trainerRow.trainerAvatarUrl().isBlank()}"
+                        th:text="${#strings.substring(trainerRow.trainerName(), 0, 1)}">P</span>
+                </div>
+                <strong th:text="${trainerRow.trainerName()}" style="font-size:14px;">PT</strong>
+                <span style="color:var(--muted); font-size:13px;"
+                      th:text="'(' + ${trainerRow.slots().size()} + ' buổi dạy trong ngày)'"> (0 buổi dạy)</span>
+              </div>
+
+              <div class="table-scroll">
+                <table class="daily-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 140px;">Khung giờ</th>
+                      <th>Hội viên</th>
+                      <th>Số điện thoại</th>
+                      <th>Trạng thái</th>
+                      <th style="width: 120px;">Chi tiết</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr th:each="slot : ${trainerRow.slots()}">
+                      <td style="font-weight:750; color:var(--primary); white-space:nowrap;"
+                          th:text="${#temporals.format(slot.startTime(), 'HH:mm') + ' – ' + #temporals.format(slot.endTime(), 'HH:mm')}">
+                        07:00 – 08:00
+                      </td>
+                      <td>
+                        <div class="member-cell">
+                          <div class="member-avatar-xs">
+                            <img th:if="${slot.memberAvatarUrl() != null and !slot.memberAvatarUrl().isBlank()}"
+                                 th:src="${slot.memberAvatarUrl()}" alt="" loading="lazy" decoding="async">
+                            <span th:unless="${slot.memberAvatarUrl() != null and !slot.memberAvatarUrl().isBlank()}"
+                                  th:text="${#strings.substring(slot.memberName(), 0, 1)}">M</span>
+                          </div>
+                          <div>
+                            <strong th:text="${slot.memberName()}">Hội viên</strong>
+                          </div>
+                        </div>
+                      </td>
+                      <td th:text="${slot.memberPhone()}">090...</td>
+                      <td>
+                        <span class="status-badge"
+                              th:classappend="${slot.statusCss()}"
+                              th:text="${slot.statusLabel()}">Trạng thái</span>
+                      </td>
+                      <td>
+                        <a class="table-action"
+                           th:href="@{/admin/schedule/{id}(id=${slot.bookingId()}, back=${currentScheduleUrl})}">
+                          Xem chi tiết &#8594;
+                        </a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </th:block>
+
+          </th:block>
+        </th:block>
+      </section>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>

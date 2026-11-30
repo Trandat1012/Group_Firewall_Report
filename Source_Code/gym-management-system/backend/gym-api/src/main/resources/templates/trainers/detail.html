@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${trainer.fullName} + ' - PulseFit'">Chi tiết PT</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('trainers')}"></aside>
+  <main class="app-main">
+    <header class="content-header compact">
+      <div><a class="back-link" th:href="${basePath + '/trainers'}">← Danh sách huấn luyện viên</a><h1>Chi tiết huấn luyện viên</h1></div>
+      <a class="primary-button content-header__action" th:href="${basePath + '/trainers/' + trainer.id + '/edit'}">Chỉnh sửa hồ sơ</a>
+    </header>
+    <div th:if="${successMessage}" class="alert alert--success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert--error" th:text="${errorMessage}"></div>
+
+    <section class="member-profile-card">
+      <div class="profile-heading">
+        <div class="profile-avatar">
+          <img th:if="${trainer.avatarUrl != null and !trainer.avatarUrl.isBlank()}" th:src="${trainer.avatarUrl}" alt="Ảnh PT">
+          <span th:unless="${trainer.avatarUrl != null and !trainer.avatarUrl.isBlank()}" th:text="${#strings.substring(trainer.fullName, 0, 1)}">P</span>
+        </div>
+        <div>
+          <h2 th:text="${trainer.fullName}">Họ tên</h2>
+          <p th:text="${trainer.phone}">Số điện thoại</p>
+          <div class="profile-badges">
+            <span class="status-badge" th:classappend="${trainer.active ? ' status-active' : ' status-inactive'}" th:text="${trainer.active ? 'Đang hoạt động' : 'Ngừng hoạt động'}">Trạng thái</span>
+          </div>
+        </div>
+      </div>
+      <dl class="profile-details">
+        <div><dt>Email</dt><dd th:text="${trainer.email}">email</dd></div>
+        <div><dt>Ngày vào làm</dt><dd th:text="${#temporals.format(trainer.hireDate, 'dd/MM/yyyy')}">01/01/2026</dd></div>
+        <div><dt>Chuyên môn</dt><dd th:text="${trainer.specialization}">Chuyên môn</dd></div>
+        <div><dt>Kinh nghiệm</dt><dd th:text="${trainer.experienceYears + ' năm'}">0 năm</dd></div>
+        <div class="span-2"><dt>Chứng chỉ</dt><dd th:text="${trainer.certificate != null ? trainer.certificate : 'Chưa cập nhật'}">Chứng chỉ</dd></div>
+        <div class="span-2"><dt>Giới thiệu</dt><dd th:text="${trainer.biography != null ? trainer.biography : 'Chưa cập nhật'}">Giới thiệu</dd></div>
+        <div><dt>Đánh giá trung bình</dt><dd th:text="${trainer.reviewCount > 0 ? #numbers.formatDecimal(trainer.averageRating, 1, 1) + '/5' : 'Chưa có đánh giá'}">Chưa có đánh giá</dd></div>
+        <div><dt>Số lượt đánh giá</dt><dd th:text="${trainer.reviewCount}">0</dd></div>
+      </dl>
+    </section>
+
+    <section class="management-actions">
+      <div><h2>Quản lý trạng thái</h2><p>PT ngừng hoạt động sẽ không thể đăng nhập nhưng toàn bộ hồ sơ và lịch sử vẫn được giữ lại.</p></div>
+      <div class="action-buttons">
+        <form th:action="${basePath + '/trainers/' + trainer.id + '/active-status'}" method="post">
+          <input type="hidden" name="active" th:value="${!trainer.active}">
+          <button type="submit" th:class="${trainer.active ? 'danger-button' : 'secondary-button'}" th:text="${trainer.active ? 'Ngừng hoạt động' : 'Kích hoạt'}">Đổi trạng thái</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# GIT & IDE
+.git/
+.gitignore
+.idea/
+.vscode/
+
+# Thư mục build thừa
+target/
+́́**/target/
+build/
+**/build/
+.dart_tool/
+
+# Các file chứa mật khẩu & bí mật (BẮT BUỘC CHẶN)
+.env
+.env.*
+*.env
+application-local-secrets.yml
+
+#Ứng dụng di động (không đưa vào backend)
+mobile-app/
+
+# Node & dependencies
+node_modules/
+
+#Logs
+*.log

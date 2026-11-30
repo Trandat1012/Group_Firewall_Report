@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${formTitle + ' - PulseFit'}">Lễ tân - PulseFit</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="app-page"><div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('receptionists')}"></aside>
+  <main class="app-main">
+    <header class="content-header compact"><div><a class="back-link" th:href="${backUrl}">← Quay lại</a>
+      <h1 th:text="${formTitle}">Thêm lễ tân</h1>
+      <p th:text="${isEditing ? 'Cập nhật hồ sơ và thông tin đăng nhập của lễ tân.' : 'Tạo tài khoản lễ tân và gửi mật khẩu tạm qua email.'}"></p></div></header>
+    <form class="member-form" th:action="${formAction}" th:object="${receptionistForm}" method="post">
+      <div th:if="${#fields.hasGlobalErrors()}" class="alert alert--error"><p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p></div>
+      <section class="form-section">
+        <div class="form-section__heading"><h2>Thông tin lễ tân</h2><p>Các trường có dấu * là bắt buộc.</p></div>
+        <div class="form-grid">
+          <label class="form-field span-2"><span>Họ và tên *</span><input th:field="*{fullName}" maxlength="120" required><small th:errors="*{fullName}"></small></label>
+          <label class="form-field"><span>Số điện thoại đăng nhập *</span><input th:field="*{phone}" type="tel" pattern="[0-9+]{9,15}" maxlength="15" required><small th:errors="*{phone}"></small></label>
+          <label class="form-field"><span>Email nhận mật khẩu *</span><input th:field="*{email}" type="email" maxlength="255" required><small th:errors="*{email}"></small></label>
+          <label class="form-field"><span>Ngày vào làm *</span><input th:field="*{hireDate}" type="date" required><small th:errors="*{hireDate}"></small></label>
+        </div>
+      </section>
+      <div class="form-actions"><a class="secondary-link" th:href="${backUrl}">Hủy</a><button class="primary-button" type="submit" th:text="${isEditing ? 'Lưu thay đổi' : 'Tạo tài khoản lễ tân'}">Lưu</button></div>
+    </form>
+  </main>
+</div></body></html>

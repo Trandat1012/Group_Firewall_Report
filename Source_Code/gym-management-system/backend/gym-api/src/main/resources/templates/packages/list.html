@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danh sách gói tập - PulseFit</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('packages')}"></aside>
+  <main class="app-main">
+    <header class="content-header">
+      <div><span class="eyebrow">Gói tập</span><h1 class="package-list-title" th:text="${isAdmin} ? 'Danh sách gói tập' : 'Đăng ký và gia hạn gói tập'">Danh sách gói tập</h1><p th:text="${isAdmin} ? 'Quản lý các gói tập và dịch vụ phòng gym hiện có trên hệ thống.' : 'Chọn hội viên và gói tập để đăng ký trực tiếp tại quầy lễ tân.'">Quản lý gói tập.</p></div>
+      <a class="primary-button content-header__action" th:if="${isAdmin}" th:href="@{/{portal}/packages/create(portal=${portal})}">+ Thêm gói mới</a>
+      <button class="primary-button content-header__action" type="button" th:unless="${isAdmin}" onclick="document.getElementById('registerPackageDialog').showModal()">+ Đăng ký cho hội viên</button>
+    </header>
+
+    <div th:if="${successMessage}" class="alert alert--success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert--error" th:text="${errorMessage}"></div>
+
+    <section class="table-card" th:if="${packages != null}">
+      <div class="table-summary"><strong th:text="${#lists.size(packages)}">0</strong> gói tập</div>
+      <div class="table-scroll">
+        <table class="member-table">
+          <thead><tr><th>Mã gói</th><th>Tên gói tập</th><th>Thời hạn</th><th>Giá gói (VNĐ)</th><th>Buổi PT đi kèm</th><th>Trạng thái</th><th>Mô tả</th></tr></thead>
+          <tbody>
+          <tr th:each="pkg : ${packages}" class="clickable-row" tabindex="0"
+              th:attr="data-href=@{/{portal}/packages/{id}(portal=${portal},id=${pkg.id()})}"
+              onclick="window.location.href=this.dataset.href"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.location.href=this.dataset.href}">
+            <td><strong th:text="${pkg.packageCode()}">BASIC01</strong></td>
+            <td><strong th:text="${pkg.name()}">Gói Cơ Bản</strong></td>
+            <td th:text="${pkg.durationDays() + ' ngày'}">30 ngày</td>
+            <td><strong th:text="${#numbers.formatDecimal(pkg.price(), 0, 'COMMA', 0, 'POINT') + ' VNĐ'}">500,000 VNĐ</strong></td>
+            <td th:text="${pkg.ptSessionsIncluded() + ' buổi'}">0 buổi</td>
+            <td><span class="status-badge" th:classappend="${pkg.status() == 'ACTIVE' ? ' status-active' : ' status-inactive'}" th:text="${packageStatusLabels[pkg.status()] != null ? packageStatusLabels[pkg.status()] : pkg.status()}">Trạng thái</span></td>
+            <td><span th:text="${pkg.description()}">Mô tả gói tập...</span></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(packages)}"><td colspan="7" class="empty-state">Chưa có gói tập nào trên hệ thống.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog class="modal" id="registerPackageDialog" th:unless="${isAdmin}">
+  <form th:action="@{/staff/packages/register}" method="post" id="registerPackageForm">
+    <h2>Đăng ký / gia hạn gói tập</h2>
+    <p>Gói tập được tính lại từ ngày bắt đầu đã chọn và thay thế gói hiện tại của hội viên.</p>
+    <label class="form-field member-phone-search">
+      <span>Tìm hội viên bằng số điện thoại *</span>
+      <input type="tel" id="memberPhoneSearch" inputmode="tel" autocomplete="off" placeholder="Nhập ít nhất 3 số điện thoại" required>
+      <input type="hidden" name="memberId" id="selectedMemberId" required>
+      <small id="selectedMemberText">Chưa chọn hội viên.</small>
+      <div id="memberSearchResults" class="member-search-results" hidden></div>
+    </label>
+    <label class="form-field"><span>Gói tập *</span><select name="packageId" required><option value="">Chọn gói tập</option><option th:each="pkg : ${packages}" th:if="${pkg.status() == 'ACTIVE'}" th:value="${pkg.id()}" th:text="${pkg.name()}"></option></select></label>
+    <label class="form-field"><span>Ngày bắt đầu *</span><input type="date" name="startDate" th:value="${today}" th:min="${today}" required></label>
+    <div class="form-actions"><button type="button" class="secondary-button" onclick="this.closest('dialog').close()">Hủy</button><button class="primary-button" type="submit">Xác nhận đăng ký</button></div>
+  </form>
+</dialog>
+<style>
+  .member-phone-search{position:relative}.member-search-results{position:absolute;z-index:20;top:calc(100% - 3px);left:0;right:0;background:#fff;border:1px solid #dce3f1;border-radius:12px;box-shadow:0 12px 28px rgba(25,42,78,.15);max-height:220px;overflow:auto}.member-search-result{display:block;width:100%;padding:11px 13px;border:0;border-bottom:1px solid #edf0f6;background:#fff;text-align:left;cursor:pointer}.member-search-result:last-child{border-bottom:0}.member-search-result:hover{background:#f4f7ff}.member-search-result strong,.member-search-result span{display:block}.member-search-result span,.member-phone-search small{margin-top:3px;color:#6b7280;font-size:13px}
+</style>
+<script th:unless="${isAdmin}">
+  (() => {
+    const input = document.getElementById('memberPhoneSearch');
+    const memberId = document.getElementById('selectedMemberId');
+    const selectedText = document.getElementById('selectedMemberText');
+    const results = document.getElementById('memberSearchResults');
+    const form = document.getElementById('registerPackageForm');
+    let timer;
+    let controller;
+
+    const renderMessage = (message) => {
+      results.innerHTML = `<div class="member-search-result"><span>${message}</span></div>`;
+      results.hidden = false;
+    };
+    input.addEventListener('input', () => {
+      memberId.value = '';
+      selectedText.textContent = 'Chưa chọn hội viên.';
+      clearTimeout(timer);
+      if (input.value.replace(/\s/g, '').length < 3) {
+        results.hidden = true;
+        return;
+      }
+      timer = setTimeout(async () => {
+        controller?.abort();
+        controller = new AbortController();
+        renderMessage('Đang tìm hội viên...');
+        try {
+          const response = await fetch(`/staff/packages/member-search?phone=${encodeURIComponent(input.value.trim())}`, {signal: controller.signal});
+          if (!response.ok) throw new Error();
+          const members = await response.json();
+          if (!members.length) {
+            renderMessage('Không tìm thấy hội viên với số điện thoại này.');
+            return;
+          }
+          const exactMember = members.find(member => member.phone.replace(/\s/g, '') === input.value.replace(/\s/g, ''));
+          if (exactMember) {
+            memberId.value = exactMember.id;
+            selectedText.textContent = `Đã chọn: ${exactMember.fullName} — ${exactMember.phone}`;
+          }
+          results.replaceChildren(...members.map(member => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'member-search-result';
+            const name = document.createElement('strong');
+            name.textContent = member.fullName;
+            const phone = document.createElement('span');
+            phone.textContent = member.phone;
+            button.append(name, phone);
+            button.addEventListener('click', () => {
+              memberId.value = member.id;
+              input.value = member.phone;
+              selectedText.textContent = `Đã chọn: ${member.fullName} — ${member.phone}`;
+              results.hidden = true;
+            });
+            return button;
+          }));
+          results.hidden = false;
+        } catch (error) {
+          if (error.name !== 'AbortError') renderMessage('Không thể tìm hội viên. Vui lòng thử lại.');
+        }
+      }, 300);
+    });
+    input.addEventListener('blur', () => setTimeout(() => results.hidden = true, 150));
+    form.addEventListener('submit', event => {
+      if (!memberId.value) {
+        event.preventDefault();
+        input.setCustomValidity('Vui lòng tìm và chọn đúng hội viên theo số điện thoại.');
+        input.reportValidity();
+      }
+    });
+    input.addEventListener('input', () => input.setCustomValidity(''));
+  })();
+</script>
+</body>
+</html>

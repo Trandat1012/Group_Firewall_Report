@@ -1,0 +1,83 @@
+# Java / Maven / Spring Boot
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/timing.properties
+
+# IntelliJ IDEA / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.classpath
+.project
+.settings/
+.factorypath
+
+# Flutter / Dart / Android
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/build/
+**/coverage/
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/ios/Flutter/ephemeral/
+**/ios/Pods/
+**/ios/Runner.xcworkspace/xcuserdata/
+**/ios/Runner.xcodeproj/xcuserdata/
+**/*.xcuserstate
+**/.pub-cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+**/application-secrets.yml
+**/application-secrets.yaml
+**/application-*-secrets.yml
+**/application-*-secrets.yaml
+**/smtp.properties
+**/mail.properties
+**/google-services.json
+**/GoogleService-Info.plist
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+
+# Logs and runtime files
+*.log
+logs/
+*.pid
+/data/
+**/data/member-avatars/
+/uploads/
+*.hprof
+hs_err_pid*
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+
+# Tooling
+.vscode/
+.wrapper-source/

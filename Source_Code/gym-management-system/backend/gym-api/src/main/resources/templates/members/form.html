@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${formTitle} + ' - PulseFit'">Hội viên - PulseFit</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('members')}"></aside>
+  <main class="app-main">
+    <header class="content-header compact">
+      <div><a class="back-link" th:href="${member != null ? basePath + '/members/' + member.id : basePath + '/members'}">← Quay lại</a><h1 th:text="${formTitle}">Hồ sơ hội viên</h1><p>Mật khẩu đăng nhập sẽ được hệ thống tự sinh và gửi đến email hội viên.</p></div>
+    </header>
+
+    <form class="member-form" th:action="${formAction}" th:object="${memberForm}" method="post" enctype="multipart/form-data">
+      <div th:if="${#fields.hasGlobalErrors()}" class="alert alert--error">
+        <span th:each="error : ${#fields.globalErrors()}" th:text="${error}"></span>
+      </div>
+      <section class="form-section">
+        <div class="form-section__heading"><h2>Thông tin cá nhân</h2><p>Các trường có dấu * là bắt buộc.</p></div>
+        <div class="avatar-upload">
+          <div class="avatar-preview">
+            <img th:if="${memberForm.avatarUrl != null and !memberForm.avatarUrl.isBlank()}" th:src="${memberForm.avatarUrl}" alt="Ảnh đại diện">
+            <span th:unless="${memberForm.avatarUrl != null and !memberForm.avatarUrl.isBlank()}">Ảnh</span>
+          </div>
+          <div><label for="avatar">Ảnh đại diện <small>(không bắt buộc)</small></label><input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp"><p>JPG, PNG hoặc WEBP, tối đa 5 MB.</p></div>
+          <input type="hidden" th:field="*{avatarUrl}">
+        </div>
+        <div class="form-grid">
+          <label class="form-field span-2"><span>Họ và tên *</span><input th:field="*{fullName}" placeholder="Nguyễn Văn An" maxlength="120" required><small th:errors="*{fullName}"></small></label>
+          <label class="form-field"><span>Ngày sinh *</span><input type="date" th:field="*{birthDate}" required><small th:errors="*{birthDate}"></small></label>
+          <label class="form-field"><span>Giới tính *</span><select th:field="*{gender}" required><option value="">Chọn giới tính</option><option value="MALE">Nam</option><option value="FEMALE">Nữ</option><option value="OTHER">Khác</option></select><small th:errors="*{gender}"></small></label>
+          <label class="form-field"><span>Số điện thoại đăng nhập *</span><input th:field="*{phone}" type="tel" inputmode="tel" pattern="[0-9+]{9,15}" minlength="9" maxlength="15" placeholder="0901234567" required><small th:errors="*{phone}"></small></label>
+          <label class="form-field"><span>Email nhận mật khẩu *</span><input type="email" th:field="*{email}" maxlength="255" placeholder="member@example.com" required><small th:errors="*{email}"></small></label>
+          <label class="form-field"><span>CCCD <em>Không bắt buộc</em></span><input th:field="*{citizenId}" inputmode="numeric" pattern="[0-9]{9,12}" maxlength="12" placeholder="Nhập 9–12 chữ số"><small th:errors="*{citizenId}"></small></label>
+          <label class="form-field span-2"><span>Địa chỉ <em>Không bắt buộc</em></span><textarea th:field="*{address}" rows="3" maxlength="500" placeholder="Nhập địa chỉ hiện tại"></textarea><small th:errors="*{address}"></small></label>
+          <label class="form-field span-2"><span>Ghi chú <em>Không bắt buộc</em></span><textarea th:field="*{notes}" rows="3" maxlength="2000" placeholder="Ghi chú nội bộ về hội viên"></textarea><small th:errors="*{notes}"></small></label>
+        </div>
+      </section>
+      <div class="form-actions"><a class="secondary-link" th:href="${basePath + '/members'}">Hủy</a><button class="primary-button" type="submit" data-submitting-label="Đang lưu...">Lưu hồ sơ</button></div>
+    </form>
+  </main>
+</div>
+<script th:src="@{/js/member-form.js}" defer></script>
+</body>
+</html>

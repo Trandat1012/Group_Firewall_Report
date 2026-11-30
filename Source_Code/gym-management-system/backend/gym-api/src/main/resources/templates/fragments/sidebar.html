@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="app-sidebar" th:fragment="sidebar(active)">
+  <a class="sidebar-brand" th:href="${basePath}"><img th:src="@{/images/pulsefit-logo.png}" alt="PulseFit"></a>
+  <nav class="sidebar-nav" aria-label="Danh mục quản lý">
+    <a th:href="${basePath}" th:classappend="${active == 'dashboard'} ? ' is-active'"><svg class="nav-icon" aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#dashboard'"></use></svg><span>Tổng quan</span></a>
+    <a th:if="${isAdmin}" th:href="${basePath + '/reports/revenue'}" th:classappend="${active == 'reports'} ? ' is-active'"><svg class="nav-icon" aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#report'"></use></svg><span>Báo cáo thống kê</span></a>
+    <a th:href="${basePath + '/members'}" th:classappend="${active == 'members'} ? ' is-active'"><svg class="nav-icon" aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#members'"></use></svg><span>Quản lý hội viên</span></a>
+    <a th:if="${isAdmin}" th:href="${basePath + '/trainers'}" th:classappend="${active == 'trainers'} ? ' is-active'"><svg class="nav-icon" aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#trainer'"></use></svg><span>Quản lý PT</span></a>
+    <a th:if="${isAdmin}" th:href="${basePath + '/receptionists'}" th:classappend="${active == 'receptionists'} ? ' is-active'"><svg class="nav-icon" aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#receptionist'"></use></svg><span>Quản lý lễ tân</span></a>
+    <a th:href="${basePath + '/packages'}" th:classappend="${active == 'packages'} ? ' is-active'"><svg class="nav-icon" aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#package'"></use></svg><span>Quản lý gói tập</span></a>
+    <a th:if="${isAdmin}" th:href="${basePath + '/hold-requests'}" th:classappend="${active == 'hold-requests'} ? ' is-active'"><svg class="nav-icon" aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#hold'"></use></svg><span>Quản lý bảo lưu</span></a>
+    <a th:if="${isAdmin}" th:href="${basePath + '/schedule'}" th:classappend="${active == 'schedule'} ? ' is-active'"><svg class="nav-icon" aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#schedule'"></use></svg><span>Lịch PT</span></a>
+    <a th:if="${isAdmin}" th:href="${basePath + '/operations/training-history'}" th:classappend="${active == 'training-history'} ? ' is-active'"><svg class="nav-icon" aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#training-history'"></use></svg><span>Lịch sử buổi PT</span></a>
+    <a th:if="${isAdmin}" th:href="${basePath + '/trainer-reviews'}" th:classappend="${active == 'trainer-reviews'} ? ' is-active'"><svg class="nav-icon" aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#review'"></use></svg><span>Đánh giá PT</span></a>
+    <a th:href="${basePath + '/operations'}" th:classappend="${active == 'operations'} ? ' is-active'"><svg class="nav-icon" aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#operations'"></use></svg><span>Giám sát vận hành</span></a>
+    <a th:unless="${isAdmin}" th:href="${basePath + '/access-scan'}" th:classappend="${active == 'access-scan'} ? ' is-active'"><span class="nav-icon">⌗</span><span>Quét QR ra vào</span></a>
+  </nav>
+  <div class="sidebar-account"><span class="sidebar-account__avatar" th:text="${#strings.substring(fullName, 0, 1)}">N</span><div><strong th:text="${fullName}">Người dùng</strong><small th:text="${roleName}">Vai trò</small></div></div>
+  <script>
+    document.addEventListener('input', function (event) {
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement || event.target instanceof HTMLTextAreaElement) event.target.setCustomValidity('');
+    });
+    document.addEventListener('invalid', function (event) {
+      const field = event.target;
+      if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement)) return;
+      field.setCustomValidity('');
+      if (field.validity.valueMissing) field.setCustomValidity('Vui lòng nhập đầy đủ thông tin này.');
+      else if (field.validity.typeMismatch) field.setCustomValidity(field.type === 'email' ? 'Email không đúng định dạng.' : 'Giá trị nhập vào không hợp lệ.');
+      else if (field.validity.patternMismatch) field.setCustomValidity('Giá trị nhập vào không đúng định dạng yêu cầu.');
+      else if (field.validity.rangeUnderflow) field.setCustomValidity('Giá trị phải lớn hơn hoặc bằng ' + field.min + '.');
+      else if (field.validity.rangeOverflow) field.setCustomValidity('Giá trị phải nhỏ hơn hoặc bằng ' + field.max + '.');
+      else if (field.validity.tooShort) field.setCustomValidity('Nội dung cần có ít nhất ' + field.minLength + ' ký tự.');
+      else if (field.validity.tooLong) field.setCustomValidity('Nội dung không được vượt quá ' + field.maxLength + ' ký tự.');
+      else if (field.validity.stepMismatch) field.setCustomValidity('Giá trị không đúng bước cho phép.');
+      else if (field.validity.badInput) field.setCustomValidity('Vui lòng nhập một giá trị hợp lệ.');
+    }, true);
+    document.querySelectorAll('.sidebar-nav a').forEach(function (link) {
+      link.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        document.querySelectorAll('.sidebar-nav a.is-active').forEach(function (el) {
+          el.classList.remove('is-active');
+        });
+        link.classList.add('is-active');
+      });
+    });
+  </script>
+</aside>
+</body>
+</html>

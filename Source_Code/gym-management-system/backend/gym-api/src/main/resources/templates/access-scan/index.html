@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf.token}">
+  <meta name="_csrf_header" th:content="${_csrf.headerName}">
+  <title>Quét QR ra vào - PulseFit</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <style>
+    .scan-layout { display:grid; grid-template-columns:minmax(360px, 1.1fr) minmax(320px, .9fr); gap:24px; }
+    .scan-card { background:#fff; border:1px solid var(--border); border-radius:20px; padding:24px; box-shadow:0 12px 34px rgba(30,45,85,.07); }
+    .scan-camera { position:relative; overflow:hidden; aspect-ratio:4/3; border-radius:18px; background:#111827; margin-top:18px; }
+    .scan-camera video { width:100%; height:100%; object-fit:cover; }
+    .scan-frame { position:absolute; width:min(54%, 260px); aspect-ratio:1; left:50%; top:50%; transform:translate(-50%,-50%); border:3px solid #fff; border-radius:22px; box-shadow:0 0 0 999px rgba(15,23,42,.32); }
+    .scan-status { min-height:320px; display:grid; place-items:center; text-align:center; border-radius:18px; background:#f7f9fd; padding:28px; }
+    .scan-status__icon { width:72px; height:72px; border-radius:50%; display:grid; place-items:center; margin:0 auto 16px; font-size:34px; background:#e9eeff; color:#1768f7; }
+    .scan-status h2 { margin:0 0 7px; color:#202638; }
+    .scan-status p { margin:0; color:var(--muted); line-height:1.5; }
+    .scan-status.is-success { background:#edf9f3; }
+    .scan-status.is-success .scan-status__icon { background:#d9f3e6; color:#118653; }
+    .scan-status.is-denied { background:#fff2f2; }
+    .scan-status.is-denied .scan-status__icon { background:#fee2e2; color:#c93636; }
+    .scan-role { display:inline-flex; margin-top:12px; padding:5px 10px; border-radius:999px; background:#fff; font-size:12px; font-weight:800; color:#475569; }
+    .scan-actions { display:flex; gap:10px; margin-top:18px; }
+    .scan-actions button { flex:1; margin:0; }
+    .camera-permission { display:none; margin-top:14px; padding:14px 16px; border:1px solid #fecaca; border-radius:12px; background:#fff7f7; color:#991b1b; line-height:1.5; }
+    .camera-permission.is-visible { display:block; }
+    .camera-permission button { margin-top:10px; }
+    @media (max-width:900px) { .scan-layout { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('access-scan')}"></aside>
+  <main class="app-main">
+    <header class="content-header">
+      <div>
+        <span class="eyebrow">Kiểm soát ra vào</span>
+        <h1>Quét mã QR tại lễ tân</h1>
+        <p>Quét mã động trên app để xác thực hội viên hoặc huấn luyện viên trước khi vào phòng tập.</p>
+      </div>
+    </header>
+
+    <section class="scan-layout">
+      <article class="scan-card">
+        <strong>Camera quét mã</strong>
+        <p style="color:var(--muted);margin:6px 0 0;">Đưa mã QR vào chính giữa khung hình.</p>
+        <div class="scan-camera">
+          <video id="scanVideo" playsinline muted></video>
+          <canvas id="scanCanvas" hidden></canvas>
+          <div class="scan-frame" aria-hidden="true"></div>
+        </div>
+        <div class="scan-actions">
+          <button type="button" class="primary-button" id="startButton">Bật camera</button>
+          <button type="button" class="secondary-button" id="stopButton">Tắt camera</button>
+        </div>
+        <div class="camera-permission" id="cameraPermission" role="alert">
+          <strong id="permissionTitle">Cần cấp quyền camera</strong>
+          <div id="permissionMessage">Nhấn biểu tượng camera trên thanh địa chỉ, chọn Cho phép rồi thử lại.</div>
+          <button type="button" class="secondary-button" id="retryPermission">Yêu cầu lại quyền camera</button>
+        </div>
+      </article>
+
+      <article class="scan-card">
+        <div class="scan-status" id="scanStatus">
+          <div>
+            <div class="scan-status__icon" id="resultIcon">⌗</div>
+            <h2 id="resultTitle">Sẵn sàng quét</h2>
+            <p id="resultMessage">Kết quả xác thực và tên người dùng sẽ hiển thị tại đây.</p>
+            <span class="scan-role" id="resultRole" hidden></span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<script th:src="@{/webjars/jsqr/1.4.0/dist/jsQR.js}"></script>
+<script th:inline="javascript">
+  const endpoint = /*[[${basePath + '/access-scan'}]]*/ '/staff/access-scan';
+  const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+  const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+  const video = document.getElementById('scanVideo');
+  const canvas = document.getElementById('scanCanvas');
+  const canvasContext = canvas.getContext('2d', {willReadFrequently: true});
+  const statusBox = document.getElementById('scanStatus');
+  const title = document.getElementById('resultTitle');
+  const message = document.getElementById('resultMessage');
+  const role = document.getElementById('resultRole');
+  const icon = document.getElementById('resultIcon');
+  const permissionBox = document.getElementById('cameraPermission');
+  const permissionTitle = document.getElementById('permissionTitle');
+  const permissionMessage = document.getElementById('permissionMessage');
+  let stream = null;
+  let detector = null;
+  let scanning = false;
+  let submitting = false;
+  let scanFrameRequest = null;
+  let lastFallbackScanAt = 0;
+
+  function showResult(data) {
+    const granted = data.accessGranted === true;
+    statusBox.className = 'scan-status ' + (granted ? 'is-success' : 'is-denied');
+    icon.textContent = granted ? '✓' : '×';
+    title.textContent = data.personName || (granted ? 'Được phép vào' : 'Từ chối truy cập');
+    message.textContent = data.message || (granted ? 'Quyền ra vào hợp lệ.' : 'Mã QR không hợp lệ.');
+    if (data.personRole) {
+      role.hidden = false;
+      role.textContent = data.personRole === 'TRAINER' ? 'HUẤN LUYỆN VIÊN' : 'HỘI VIÊN';
+    } else {
+      role.hidden = true;
+    }
+  }
+
+  async function submitToken(rawToken) {
+    const token = (rawToken || '').trim();
+    if (!token || submitting) return;
+    submitting = true;
+    title.textContent = 'Đang xác thực...';
+    message.textContent = 'Vui lòng chờ trong giây lát.';
+    try {
+      const body = new URLSearchParams({token, gate: 'Quầy lễ tân'});
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8', [csrfHeader]: csrfToken},
+        body
+      });
+      const data = await response.json();
+      showResult(data);
+    } catch (error) {
+      showResult({accessGranted:false, message:'Không thể kết nối hệ thống xác thực.'});
+    } finally {
+      submitting = false;
+    }
+  }
+
+  async function scanFrame() {
+    if (!scanning) return;
+    if (video.readyState < 2) {
+      scanFrameRequest = requestAnimationFrame(scanFrame);
+      return;
+    }
+    try {
+      let rawValue = null;
+      if (detector) {
+        try {
+          const codes = await detector.detect(video);
+          rawValue = codes[0]?.rawValue || null;
+        } catch (_) {
+          // Một số trình duyệt có BarcodeDetector nhưng không giải mã được
+          // video trực tiếp. Chuyển sang jsQR cho các khung hình tiếp theo.
+          detector = null;
+        }
+      }
+      if (!rawValue && !detector && typeof window.jsQR === 'function') {
+        const now = performance.now();
+        if (now - lastFallbackScanAt >= 120) {
+          lastFallbackScanAt = now;
+          const sourceWidth = video.videoWidth;
+          const sourceHeight = video.videoHeight;
+          const scale = Math.min(1, 960 / sourceWidth);
+          canvas.width = Math.max(1, Math.round(sourceWidth * scale));
+          canvas.height = Math.max(1, Math.round(sourceHeight * scale));
+          canvasContext.drawImage(video, 0, 0, canvas.width, canvas.height);
+          const frame = canvasContext.getImageData(0, 0, canvas.width, canvas.height);
+          rawValue = window.jsQR(frame.data, frame.width, frame.height, {
+            inversionAttempts: 'attemptBoth'
+          })?.data || null;
+        }
+      }
+      if (rawValue) {
+        scanning = false;
+        await submitToken(rawValue);
+        stopCamera();
+        document.getElementById('startButton').textContent = 'Quét người tiếp theo';
+        return;
+      }
+    } catch (_) {}
+    if (scanning) scanFrameRequest = requestAnimationFrame(scanFrame);
+  }
+
+  async function createNativeDetector() {
+    if (!('BarcodeDetector' in window)) return null;
+    try {
+      if (typeof BarcodeDetector.getSupportedFormats === 'function') {
+        const formats = await BarcodeDetector.getSupportedFormats();
+        if (!formats.includes('qr_code')) return null;
+      }
+      return new BarcodeDetector({formats:['qr_code']});
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function startCamera() {
+    permissionBox.classList.remove('is-visible');
+    if (!window.isSecureContext) {
+      permissionTitle.textContent = 'Không thể dùng camera trên kết nối này';
+      permissionMessage.textContent = 'Camera chỉ được trình duyệt cho phép trên HTTPS hoặc localhost. Hãy mở trang bằng HTTPS rồi thử lại.';
+      permissionBox.classList.add('is-visible');
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      permissionTitle.textContent = 'Trình duyệt không hỗ trợ camera';
+      permissionMessage.textContent = 'Hãy cập nhật Edge/Chrome lên phiên bản mới nhất rồi thử lại.';
+      permissionBox.classList.add('is-visible');
+      return;
+    }
+    detector = await createNativeDetector();
+    if (!detector && typeof window.jsQR !== 'function') {
+      permissionTitle.textContent = 'Không tải được bộ quét QR';
+      permissionMessage.textContent = 'Hãy tải lại trang để hệ thống nạp lại bộ quét QR rồi thử lại.';
+      permissionBox.classList.add('is-visible');
+      return;
+    }
+    try {
+      stopCamera();
+      stream = await navigator.mediaDevices.getUserMedia({
+        video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:720}},
+        audio:false
+      });
+      video.srcObject = stream;
+      await video.play();
+      scanning = true;
+      lastFallbackScanAt = 0;
+      statusBox.className = 'scan-status';
+      icon.textContent = '⌗';
+      title.textContent = 'Đang chờ mã QR';
+      message.textContent = 'Đưa mã của hội viên hoặc huấn luyện viên vào khung.';
+      role.hidden = true;
+      permissionBox.classList.remove('is-visible');
+      scanFrame();
+    } catch (error) {
+      const denied = error && (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError');
+      permissionTitle.textContent = denied ? 'Quyền camera đang bị chặn' : 'Không thể mở camera';
+      permissionMessage.textContent = denied
+        ? 'Nhấn biểu tượng camera hoặc ổ khóa trên thanh địa chỉ, chọn Cho phép camera, sau đó nhấn nút bên dưới.'
+        : 'Camera có thể đang được ứng dụng khác sử dụng. Hãy đóng ứng dụng đó rồi thử lại.';
+      permissionBox.classList.add('is-visible');
+      showResult({accessGranted:false, message:permissionMessage.textContent});
+    }
+  }
+
+  function stopCamera() {
+    scanning = false;
+    if (scanFrameRequest !== null) cancelAnimationFrame(scanFrameRequest);
+    scanFrameRequest = null;
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    stream = null;
+    video.srcObject = null;
+  }
+
+  document.getElementById('startButton').addEventListener('click', startCamera);
+  document.getElementById('stopButton').addEventListener('click', stopCamera);
+  document.getElementById('retryPermission').addEventListener('click', startCamera);
+  window.addEventListener('beforeunload', stopCamera);
+</script>
+</body>
+</html>

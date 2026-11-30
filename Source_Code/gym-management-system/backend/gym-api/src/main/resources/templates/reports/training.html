@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Báo cáo doanh thu - PulseFit</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('reports')}"></aside>
+  <main class="app-main">
+    <header class="content-header">
+      <div>
+        <span class="eyebrow">Báo cáo thống kê</span>
+        <h1>Doanh thu phòng tập</h1>
+        <p>Theo dõi doanh thu từ các gói tập đã kích hoạt theo thời gian.</p>
+      </div>
+    </header>
+
+    <div class="alert alert--error" th:if="${errorMessage != null}" th:text="${errorMessage}">Không thể tải báo cáo.</div>
+
+    <form class="report-filter report-filter--revenue" method="get" th:action="@{/admin/reports/revenue}">
+      <label>Từ ngày<input type="date" name="fromDate" required th:value="${selectedFromDate}"></label>
+      <label>Đến ngày<input type="date" name="toDate" required th:value="${selectedToDate}"></label>
+      <label class="report-filter__package">Gói tập
+        <select name="packageId">
+          <option value="">Tất cả gói tập</option>
+          <option th:each="pkg : ${packages}" th:value="${pkg.id()}" th:text="${pkg.name()}"
+                  th:selected="${selectedPackageId == pkg.id().toString()}">Gói tập</option>
+        </select>
+      </label>
+      <button class="filter-button" type="submit">Lọc</button>
+      <a class="report-reset" th:href="@{/admin/reports/revenue}">Đặt lại</a>
+    </form>
+
+    <th:block th:if="${report != null}">
+      <section class="report-kpis">
+        <article><small>Tổng doanh thu</small><strong th:text="${#numbers.formatDecimal(report.totalRevenue(), 0, 'COMMA', 0, 'POINT') + ' VNĐ'}">0 VNĐ</strong><span>Trong khoảng đã chọn</span></article>
+        <article><small>Giao dịch thành công</small><strong th:text="${report.totalTransactions()}">0</strong><span>Gói tập đã kích hoạt</span></article>
+        <article><small>Gói có doanh thu cao nhất</small><strong class="report-kpi__package" th:text="${report.bestSellingPackage()}">Chưa có dữ liệu</strong><span th:text="${#numbers.formatDecimal(report.bestSellingPackageRevenue(), 0, 'COMMA', 0, 'POINT') + ' VNĐ'}">0 VNĐ</span></article>
+      </section>
+
+      <section class="report-grid report-grid--revenue">
+        <article class="report-panel revenue-chart-panel">
+          <header>
+            <div><h2>Biểu đồ doanh thu theo ngày</h2><p th:text="${#temporals.format(report.fromDate(), 'dd/MM/yyyy') + ' - ' + #temporals.format(report.toDate(), 'dd/MM/yyyy')}">01/10/2026 - 31/10/2026</p></div>
+            <span class="report-key">Doanh thu</span>
+          </header>
+          <div class="revenue-chart" th:classappend="${report.totalTransactions() == 0} ? ' is-empty'">
+            <div class="revenue-chart__item" th:each="day : ${report.dailyRevenue()}">
+              <span class="revenue-chart__value" th:text="${day.revenue() > 0 ? #numbers.formatDecimal(day.revenue(), 0, 'COMMA', 0, 'POINT') : ''}">500,000</span>
+              <div class="revenue-chart__track" th:title="${day.label() + ': ' + #numbers.formatDecimal(day.revenue(), 0, 'COMMA', 0, 'POINT') + ' VNĐ'}">
+                <div th:style="${'height:' + day.percentage() + '%'}"></div>
+              </div>
+              <span th:text="${day.label()}">01/10</span>
+            </div>
+            <p class="revenue-chart__empty" th:if="${report.totalTransactions() == 0}">Chưa có doanh thu trong khoảng thời gian này.</p>
+          </div>
+        </article>
+
+        <article class="report-panel">
+          <header><div><h2>Doanh thu theo gói tập</h2><p>Tỷ trọng trên tổng doanh thu</p></div></header>
+          <div class="package-revenue" th:if="${!report.packageRevenue().isEmpty()}">
+            <div class="package-revenue__item" th:each="item : ${report.packageRevenue()}">
+              <div class="package-revenue__heading">
+                <span th:text="${item.packageName()}">Gói tập</span>
+                <strong th:text="${#numbers.formatDecimal(item.revenue(), 0, 'COMMA', 0, 'POINT') + ' VNĐ'}">0 VNĐ</strong>
+              </div>
+              <div class="package-revenue__track"><div th:style="${'width:' + item.percentage() + '%'}"></div></div>
+              <small th:text="${item.transactionCount() + ' giao dịch · ' + item.percentage() + '%'}">0 giao dịch · 0%</small>
+            </div>
+          </div>
+          <p class="report-empty" th:if="${report.packageRevenue().isEmpty()}">Chưa có dữ liệu doanh thu theo gói tập.</p>
+        </article>
+      </section>
+    </th:block>
+  </main>
+</div>
+</body>
+</html>

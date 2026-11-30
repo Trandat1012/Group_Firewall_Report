@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lịch sử buổi PT - PulseFit</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('training-history')}"></aside>
+  <main class="app-main">
+    <header class="content-header">
+      <div>
+        <span class="eyebrow">Giám sát vận hành</span>
+        <h1>Lịch sử buổi tập Hội viên &amp; PT</h1>
+        <p>Tra cứu trạng thái xác nhận buổi tập và số buổi PT còn lại theo từng gói đăng ký.</p>
+      </div>
+    </header>
+
+    <div class="alert alert--error" th:if="${errorMessage != null}" th:text="${errorMessage}">Không thể tải dữ liệu.</div>
+
+    <section class="history-kpis" th:if="${stats != null}">
+      <article><small>Tổng buổi theo bộ lọc</small><strong th:text="${stats.total()}">0</strong></article>
+      <article><small>PT đã xác nhận</small><strong th:text="${stats.confirmed()}">0</strong></article>
+      <article><small>Đã hoàn thành</small><strong th:text="${stats.completed()}">0</strong></article>
+      <article><small>Đã hủy / từ chối</small><strong th:text="${stats.cancelledOrRejected()}">0</strong></article>
+    </section>
+
+    <form class="history-filters" method="get" th:action="@{/admin/operations/training-history}">
+      <label class="search-box"><span>⌕</span><input name="query" th:value="${query}" placeholder="Tìm hội viên, SĐT hoặc tên PT..."></label>
+      <select name="trainerId">
+        <option value="">Tất cả PT</option>
+        <option th:each="trainer : ${trainers}" th:value="${trainer.id()}" th:text="${trainer.fullName()}" th:selected="${trainer.id() == selectedTrainerId}"></option>
+      </select>
+      <select name="status">
+        <option value="">Tất cả trạng thái</option>
+        <option value="PENDING" th:selected="${selectedStatus == 'PENDING'}">Chờ PT xác nhận</option>
+        <option value="CONFIRMED" th:selected="${selectedStatus == 'CONFIRMED'}">PT đã xác nhận</option>
+        <option value="COMPLETED" th:selected="${selectedStatus == 'COMPLETED'}">Đã hoàn thành</option>
+        <option value="REJECTED" th:selected="${selectedStatus == 'REJECTED'}">PT từ chối</option>
+        <option value="CANCELLED_BY_MEMBER" th:selected="${selectedStatus == 'CANCELLED_BY_MEMBER'}">Hội viên đã hủy</option>
+        <option value="CANCELLED_BY_TRAINER" th:selected="${selectedStatus == 'CANCELLED_BY_TRAINER'}">PT đã hủy</option>
+        <option value="EXPIRED" th:selected="${selectedStatus == 'EXPIRED'}">Đã hết hạn</option>
+      </select>
+      <input type="date" name="fromDate" th:value="${fromDate}" title="Từ ngày">
+      <input type="date" name="toDate" th:value="${toDate}" title="Đến ngày">
+      <button class="filter-button" type="submit">Lọc</button>
+      <a class="clear-filter" th:href="@{/admin/operations/training-history}">Đặt lại</a>
+    </form>
+
+    <section class="table-card">
+      <div class="table-summary"><strong>Nhật ký buổi tập</strong><span th:if="${stats != null}" th:text="${' — ' + stats.total() + ' buổi'}"> — 0 buổi</span></div>
+      <div class="table-scroll">
+        <table class="member-table history-table">
+          <thead><tr><th>Thời gian</th><th>Hội viên</th><th>PT</th><th>Gói tập</th><th>Còn lại</th><th>Trạng thái</th><th>Thời điểm xác nhận</th><th>Ghi chú</th></tr></thead>
+          <tbody th:if="${history != null}">
+            <tr th:each="training : ${history.sessions()}">
+              <td><strong th:text="${#temporals.format(training.scheduledStartAt(), 'dd/MM/yyyy')}">01/10/2026</strong><small th:text="${#temporals.format(training.scheduledStartAt(), 'HH:mm') + ' – ' + #temporals.format(training.scheduledEndAt(), 'HH:mm')}">08:00 – 09:00</small></td>
+              <td><div class="member-cell"><img th:if="${training.memberAvatarUrl() != null and !training.memberAvatarUrl().isBlank()}" th:src="${training.memberAvatarUrl()}" alt="" loading="lazy" decoding="async"><span th:unless="${training.memberAvatarUrl() != null and !training.memberAvatarUrl().isBlank()}" th:text="${#strings.substring(training.memberName(), 0, 1)}">H</span><div><strong th:text="${training.memberName()}">Hội viên</strong><small th:text="${training.memberPhone()}">090...</small></div></div></td>
+              <td th:text="${training.trainerName()}">PT</td>
+              <td th:text="${training.packageName()}">Gói tập</td>
+              <td><strong class="remaining-sessions" th:text="${training.remainingPtSessions()} + ' buổi'">0 buổi</strong><small>theo gói này</small></td>
+              <td><span class="status-badge" th:classappend="${training.statusCss()}" th:text="${training.statusLabel()}">Trạng thái</span></td>
+              <td><span th:if="${training.confirmedAt() != null}" th:text="${#temporals.format(training.confirmedAt(), 'dd/MM HH:mm')}">01/10 07:00</span><span th:unless="${training.confirmedAt() != null}" style="color:var(--muted);">—</span></td>
+              <td><span th:if="${training.note() != null and !training.note().isBlank()}" th:text="${training.note()}">Ghi chú</span><span th:unless="${training.note() != null and !training.note().isBlank()}" style="color:var(--muted);">—</span></td>
+            </tr>
+            <tr th:if="${history.sessions().isEmpty()}"><td class="empty-state" colspan="8">Không tìm thấy buổi tập phù hợp với điều kiện tra cứu.</td></tr>
+          </tbody>
+          <tbody th:unless="${history != null}"><tr><td class="empty-state" colspan="8">Chưa thể tải lịch sử buổi tập.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

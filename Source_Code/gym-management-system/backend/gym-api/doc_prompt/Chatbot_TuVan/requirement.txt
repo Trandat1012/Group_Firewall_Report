@@ -1,0 +1,76 @@
+================================================================================
+  HƯỚNG DẪN CÀI ĐẶT THƯ VIỆN & CẤU HÌNH ĐỂ CHẠY CHATBOT TƯ VẤN (PULSEFIT GYM)
+================================================================================
+
+1. YÊU CẦU MÔI TRƯỜNG CHUNG (PREREQUISITES)
+--------------------------------------------------------------------------------
+- Java Development Kit (JDK): Phiên bản 21 (Khuyến nghị Eclipse Temurin hoặc OpenJDK 21).
+- Flutter SDK: Phiên bản >= 3.13 (kèm Dart SDK tương thích).
+- Android Studio / VS Code (đã cài Flutter & Dart extension).
+- Maven: Không bắt buộc cài riêng vì dự án đã có sẵn Maven Wrapper (`mvnw.cmd` / `mvnw`).
+
+--------------------------------------------------------------------------------
+2. PHẦN BACKEND (SPRING BOOT - MAVEN)
+--------------------------------------------------------------------------------
+Dự án sử dụng thư viện Google Gen AI Java SDK chính thức từ Google.
+
+a. Thư viện Maven chính của Chatbot (đã cấu hình trong pom.xml):
+   - Thư viện Google Gen AI Java SDK:
+     + GroupId: com.google.genai
+     + ArtifactId: google-genai
+     + Version: 1.78.0
+
+b. Lệnh tải toàn bộ thư viện về máy:
+   Mở terminal tại thư mục gốc của dự án hoặc thư mục backend, chạy lệnh:
+   - Trên Windows:
+     .\mvnw.cmd clean compile
+     hoặc:
+     .\mvnw.cmd dependency:resolve
+   - Trên Linux / macOS:
+     ./mvnw clean compile
+     hoặc:
+     ./mvnw dependency:resolve
+
+c. Cấu hình Biến môi trường (BẮT BUỘC để Chatbot AI hoạt động):
+   - Lấy API Key miễn phí tại: https://aistudio.google.com/app/apikey
+   - Mở file `.env` tại thư mục gốc của dự án (hoặc thiết lập Environment Variables trong Run Configuration):
+     GEMINI_API_KEY=your_actual_gemini_api_key_here
+     GEMINI_MODEL=gemini-3.5-flash-lite
+   *Lưu ý: Nếu không cấu hình API Key, Chatbot sẽ tự động kích hoạt cơ chế Fallback an toàn (trả về bảng giá các gói tập lấy trực tiếp từ Database mà không gây crash).*
+
+--------------------------------------------------------------------------------
+3. PHẦN MOBILE APP (FLUTTER)
+--------------------------------------------------------------------------------
+Dự án Flutter sử dụng các thư viện hỗ trợ gọi API, quản lý trạng thái và hiển thị tin nhắn định dạng Markdown.
+
+a. Các thư viện chính phục vụ Chatbot (đã khai báo trong mobile-app/pubspec.yaml):
+   - `flutter_riverpod`: Quản lý state luồng chat (ChatNotifier, ChatProvider).
+   - `dio`: HTTP Client kết nối tới backend endpoint `/api/v1/chat`.
+   - `flutter_markdown`: Render tin nhắn chatbot đẹp mắt (in đậm giá tiền, gạch đầu dòng danh sách gói).
+
+b. Lệnh tải thư viện:
+   Mở terminal, di chuyển vào thư mục `mobile-app` và chạy:
+     cd mobile-app
+     flutter pub get
+
+c. Cấu hình kết nối API Mobile:
+   - Đảm bảo cấu hình địa chỉ IP backend chính xác trong file cấu hình môi trường hoặc `AppConfig`:
+     + Máy ảo Android Emulator: http://10.0.2.2:8081
+     + Thiết bị thật (cùng mạng Wi-Fi): http://<IP_MÁY_TÍNH>:8081
+
+--------------------------------------------------------------------------------
+4. CÁC BƯỚC KHỞI CHẠY HỆ THỐNG
+--------------------------------------------------------------------------------
+Bước 1: Khởi động Backend
+   - Mở dự án trong IntelliJ IDEA / VS Code.
+   - Đảm bảo đã nạp file `.env` chứa `GEMINI_API_KEY`.
+   - Chạy file Application chính: `GymApiApplication.java`.
+
+Bước 2: Khởi động Mobile App
+   - Mở terminal: `cd mobile-app`
+   - Chạy lệnh: `flutter run`
+
+Bước 3: Trải nghiệm Chatbot
+   - Khi mở app (ở màn hình Đăng nhập), bạn sẽ thấy nút Chatbot tròn 🤖 kèm pop-up "💬 Tư vấn giá & gói tập ngay!".
+   - Click vào để bắt đầu hỏi về bảng giá gói tập, các gói có PT kèm theo, hoặc giờ mở cửa phòng gym (từ 5g30 sáng đến 23g khuya).
+================================================================================

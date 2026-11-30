@@ -1,0 +1,66 @@
+{
+  "family": "pulsefit-backend-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::990016797129:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::990016797129:role/ecsTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "gym-api-container",
+      "image": "990016797129.dkr.ecr.ap-southeast-2.amazonaws.com/pulsefit-backend-repo:latest",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8081,
+          "hostPort": 8081,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "SPRING_PROFILES_ACTIVE",
+          "value": "prod"
+        },
+        {
+          "name": "MYSQL_SSL_MODE",
+          "value": "REQUIRED"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "SPRING_DATASOURCE_URL",
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:990016797129:secret:pulsefit/production/backend-R7moO9:SPRING_DATASOURCE_URL::"
+        },
+        {
+          "name": "SPRING_DATASOURCE_USERNAME",
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:990016797129:secret:pulsefit/production/backend-R7moO9:SPRING_DATASOURCE_USERNAME::"
+        },
+        {
+          "name": "SPRING_DATASOURCE_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:990016797129:secret:pulsefit/production/backend-R7moO9:SPRING_DATASOURCE_PASSWORD::"
+        },
+        {
+          "name": "AUTH_JWT_SECRET",
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:990016797129:secret:pulsefit/production/backend-R7moO9:AUTH_JWT_SECRET::"
+        },
+        {
+          "name": "GEMINI_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:990016797129:secret:pulsefit/production/backend-R7moO9:GEMINI_API_KEY::"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/pulsefit-backend",
+          "awslogs-region": "ap-southeast-2",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+spring:
+  thymeleaf:
+    cache: ${THYMELEAF_CACHE:true}
+
+auth:
+  demo-seed:
+    enabled: ${AUTH_DEMO_SEED_ENABLED:true}
+    password: ${AUTH_DEMO_SEED_PASSWORD:Temp@12345}
+  bootstrap-admin:
+    enabled: ${AUTH_BOOTSTRAP_ADMIN_ENABLED:false}
+    phone: ${AUTH_BOOTSTRAP_ADMIN_PHONE:}
+    email: ${AUTH_BOOTSTRAP_ADMIN_EMAIL:}
+    temporary-password: ${AUTH_BOOTSTRAP_ADMIN_TEMPORARY_PASSWORD:}

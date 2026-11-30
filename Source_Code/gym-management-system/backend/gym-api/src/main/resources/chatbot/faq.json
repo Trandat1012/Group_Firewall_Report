@@ -1,0 +1,843 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "CH001",
+      "title": "Chào hỏi",
+      "examples": [
+        "Xin chào",
+        "Bạn giúp được gì?",
+        "Tôi cần tư vấn"
+      ],
+      "answer": "Chào bạn! Mình có thể hướng dẫn về gói tập, đặt lịch PT, bảo lưu, QR ra vào và theo dõi lịch sử tập trên PulseFit. Bạn đang cần hỗ trợ mục nào?"
+    },
+    {
+      "id": "CH002",
+      "title": "Đăng ký tài khoản hội viên",
+      "examples": [
+        "Tạo tài khoản thế nào?",
+        "Tôi chưa có tài khoản"
+      ],
+      "answer": "Tài khoản hội viên được quản trị viên hoặc lễ tân tạo trên hệ thống. Bạn hãy liên hệ quầy lễ tân để đăng ký thông tin và nhận hướng dẫn đăng nhập."
+    },
+    {
+      "id": "CH003",
+      "title": "Đăng nhập",
+      "examples": [
+        "Đăng nhập bằng gì?",
+        "Dùng email đăng nhập được không?"
+      ],
+      "answer": "Ứng dụng đăng nhập bằng số điện thoại và mật khẩu của tài khoản đã được tạo. Bạn nhập hai thông tin này tại màn hình đăng nhập."
+    },
+    {
+      "id": "CH004",
+      "title": "Mật khẩu lần đầu",
+      "examples": [
+        "Mật khẩu đầu tiên lấy ở đâu?",
+        "Tôi chưa nhận được mật khẩu"
+      ],
+      "answer": "Hệ thống tạo mật khẩu tạm khi nhân viên đăng ký hội viên và có gửi qua email. Nếu chưa nhận được, bạn hãy kiểm tra thư rác và liên hệ lễ tân để kiểm tra thông tin đăng ký."
+    },
+    {
+      "id": "CH005",
+      "title": "Đổi mật khẩu lần đầu",
+      "examples": [
+        "Vì sao đăng nhập xong phải đổi mật khẩu?"
+      ],
+      "answer": "Tài khoản dùng mật khẩu tạm cần đổi mật khẩu ở lần đăng nhập đầu tiên. Mật khẩu mới phải và phần xác nhận phải trùng khớp."
+    },
+    {
+      "id": "CH006",
+      "title": "Quên mật khẩu",
+      "examples": [
+        "Tôi quên mật khẩu",
+        "Gửi OTP lấy lại mật khẩu"
+      ],
+      "answer": "Hệ thống hiện chưa có cho phép hội viên tự khôi phục mật khẩu bằng OTP. Bạn hãy liên hệ lễ tân hoặc quản trị viên để được hỗ trợ tài khoản."
+    },
+    {
+      "id": "CH007",
+      "title": "Xem hồ sơ",
+      "examples": [
+        "Xem mã hội viên ở đâu?",
+        "Thông tin tài khoản của tôi ở đâu?"
+      ],
+      "answer": "Bạn mở mục ‘Tài khoản’ để xem hồ sơ hội viên, thông tin liên hệ, gói tập hiện tại và các chỉ số cơ thể đã có trên hệ thống."
+    },
+    {
+      "id": "CH008",
+      "title": "Sửa thông tin cá nhân",
+      "examples": [
+        "Đổi số điện thoại",
+        "Sửa ngày sinh",
+        "Cập nhật địa chỉ"
+      ],
+      "answer": "Hồ sơ hội viên hiện được quản trị viên hoặc lễ tân cập nhật. Bạn hãy liên hệ nhân viên để kiểm tra và sửa thông tin."
+    },
+    {
+      "id": "CH009",
+      "title": "Xem các gói tập",
+      "examples": [],
+      "answer": "Bạn mở ‘Trang chủ’ → ‘Gói tập’ để xem danh sách. Mỗi gói có tên, giá, thời gian sử dụng, mô tả và số buổi PT đi kèm."
+    },
+    {
+      "id": "CH010",
+      "title": "Hỏi giá một gói",
+      "examples": [],
+      "answer": "Bạn có thể xem giá chi tiết từng gói tại mục Gói tập trên ứng dụng, hoặc hỏi trợ lý AI để được tư vấn theo nhu cầu của bạn."
+    },
+    {
+      "id": "CH011",
+      "title": "Người mới nên chọn gói nào",
+      "examples": [],
+      "answer": "Bạn muốn tự tập hay có PT hướng dẫn? Bạn dự định sử dụng trong bao lâu và ngân sách khoảng bao nhiêu để mình hỗ trợ so sánh gói?"
+    },
+    {
+      "id": "CH012",
+      "title": "Muốn tập với PT",
+      "examples": [],
+      "answer": "Bạn nên xem các gói có số buổi PT đi kèm. Sau khi có gói đang hoạt động và còn lượt PT khả dụng, bạn có thể chọn PT và gửi yêu cầu đặt lịch trong ứng dụng."
+    },
+    {
+      "id": "CH013",
+      "title": "Tìm gói theo ngân sách",
+      "examples": [],
+      "answer": "Bạn có thể hỏi trợ lý AI để được tư vấn gói phù hợp theo ngân sách và nhu cầu của bạn."
+    },
+    {
+      "id": "CH014",
+      "title": "So sánh hai gói",
+      "examples": [],
+      "answer": "Bạn có thể hỏi trợ lý AI để được so sánh chi tiết các gói tập theo dữ liệu mới nhất từ hệ thống."
+    },
+    {
+      "id": "CH015",
+      "title": "Xem gói đang sử dụng",
+      "examples": [
+        "Tôi đang dùng gói nào?",
+        "Gói của tôi hết hạn khi nào?"
+      ],
+      "answer": "Bạn mở Tài khoản → Gói tập hiện tại để xem tên gói, trạng thái và ngày hết hạn."
+    },
+    {
+      "id": "CH016",
+      "title": "Số lượt PT còn lại",
+      "examples": [
+        "Tôi còn mấy buổi PT?",
+        "Vì sao còn lượt nhưng không đặt được?"
+      ],
+      "answer": "Hệ thống giữ lượt cho các lịch PT đang chờ xác nhận hoặc đã xác nhận. Vì vậy, số lượt còn lại có thể chưa bị trừ nhưng không còn đủ lượt khả dụng để đặt thêm."
+    },
+    {
+      "id": "CH017",
+      "title": "Hủy gói tập",
+      "examples": [
+        "Tôi muốn hủy gói",
+        "Không dùng gói nữa"
+      ],
+      "answer": "Hệ thống hiện không hỗ trợ hội viên tự hủy gói tập trên ứng dụng. Nếu chỉ tạm nghỉ một thời gian, bạn có thể dùng tính năng bảo lưu gói tập hoặc liên hệ trực tiếp quầy lễ tân để được hỗ trợ."
+    },
+    {
+      "id": "CH018",
+      "title": "Mua gói trên ứng dụng",
+      "examples": [
+        "Mua gói thế nào?",
+        "Đăng ký gói online"
+      ],
+      "answer": "Bạn mở ‘Gói tập’, chọn gói, kiểm tra thông tin rồi chọn thanh toán. Ứng dụng mở trang thanh toán VNPay để bạn hoàn tất giao dịch."
+    },
+    {
+      "id": "CH019",
+      "title": "Phương thức thanh toán",
+      "examples": [
+        "Thanh toán qua đâu?",
+        "Có MoMo không?"
+      ],
+      "answer": "Luồng thanh toán trực tuyến hiện được tích hợp với VNPay."
+    },
+    {
+      "id": "CH020",
+      "title": "Kích hoạt sau thanh toán",
+      "examples": [
+        "Thanh toán xong dùng được ngay không?"
+      ],
+      "answer": "Gói được tạo ở trạng thái chờ thanh toán. Khi hệ thống xác thực kết quả VNPay thành công, gói mới được chuyển sang hoạt động. Bạn hãy kiểm tra lại gói trong mục ‘Tài khoản’."
+    },
+    {
+      "id": "CH021",
+      "title": "Đã trả tiền nhưng chưa thấy gói",
+      "examples": [
+        "Tôi bị trừ tiền rồi nhưng chưa có gói",
+        "Gói chưa kích hoạt"
+      ],
+      "answer": "Bạn hãy tải lại thông tin gói trong ứng dụng. Nếu vẫn chưa thấy cập nhật, hãy liên hệ lễ tân kèm mã giao dịch và thời gian thanh toán để được kiểm tra."
+    },
+    {
+      "id": "CH022",
+      "title": "Xem và chọn PT",
+      "examples": [
+        "Chọn huấn luyện viên ở đâu?",
+        "Có thông tin PT không?"
+      ],
+      "answer": "Bạn mở mục ‘PT’ hoặc ‘Trang chủ’ → ‘Chọn PT’ để xem huấn luyện viên. Hồ sơ PT có chuyên môn, kinh nghiệm, chứng chỉ, giới thiệu và thông tin đánh giá nếu đã có."
+    },
+    {
+      "id": "CH023",
+      "title": "Tư vấn PT theo nhu cầu",
+      "examples": [
+        "PT nào phù hợp mục tiêu của tôi?",
+        "Tôi muốn PT hỗ trợ tăng cơ"
+      ],
+      "answer": "Bạn muốn PT hỗ trợ mục tiêu gì và thường rảnh lúc nào? Theo hồ sơ đang có, Nguyễn Hoàng Long chuyên tăng cơ và sức mạnh; Trần Minh Quân chuyên giảm mỡ; Lê Thảo Vy chuyên Yoga và giãn cơ. Bạn có thể xem hồ sơ và lịch khả dụng trong mục PT trước khi gửi yêu cầu."
+    },
+    {
+      "id": "CH024",
+      "title": "Xem giờ trống của PT",
+      "examples": [
+        "PT này rảnh khi nào?",
+        "Tối mai có lịch không?"
+      ],
+      "answer": "Bạn muốn xem lịch của PT nào và ngày nào? Bạn có thể chọn PT trong mục PT rồi xem các khung giờ khả dụng."
+    },
+    {
+      "id": "CH025",
+      "title": "Điều kiện đặt lịch PT",
+      "examples": [
+        "Tại sao không đặt được PT?",
+        "Cần gì để đặt lịch?"
+      ],
+      "answer": "Để đặt lịch PT, hồ sơ hội viên phải đang hoạt động, gói tập phải đang hoạt động và trong thời hạn sử dụng, còn lượt PT khả dụng. Khung giờ phải còn trống, ở tương lai và không trùng lịch đang chờ hoặc đã xác nhận của bạn."
+    },
+    {
+      "id": "CH026",
+      "title": "Cách đặt lịch",
+      "examples": [
+        "Đặt PT thế nào?",
+        "Đặt giúp tôi một buổi"
+      ],
+      "answer": "Bạn vào ‘PT’, chọn huấn luyện viên, chọn khung giờ khả dụng và gửi yêu cầu. Lịch sẽ ở trạng thái chờ xử lý cho đến khi PT xác nhận."
+    },
+    {
+      "id": "CH027",
+      "title": "Thời lượng buổi PT",
+      "examples": [
+        "Một buổi PT bao lâu?"
+      ],
+      "answer": "Mỗi buổi PT được hệ thống đặt lịch với thời lượng 60 phút."
+    },
+    {
+      "id": "CH028",
+      "title": "Lịch chờ xác nhận",
+      "examples": [
+        "Chờ xác nhận là gì?",
+        "Đặt rồi sao chưa có lịch chính thức?"
+      ],
+      "answer": "Yêu cầu đã được gửi và đang chờ PT xác nhận hoặc từ chối. Nếu chưa được xử lý trước giờ bắt đầu, yêu cầu sẽ hết hạn."
+    },
+    {
+      "id": "CH029",
+      "title": "Xem lịch hẹn",
+      "examples": [
+        "Xem lịch đã đặt ở đâu?",
+        "Ngày mai tôi có lịch gì?"
+      ],
+      "answer": "Bạn mở mục ‘Lịch hẹn’ để xem các buổi đã đặt và trạng thái từng buổi."
+    },
+    {
+      "id": "CH030",
+      "title": "Hủy lịch PT",
+      "examples": [
+        "Hủy lịch được không?",
+        "Tôi muốn hủy buổi tập"
+      ],
+      "answer": "Bạn có thể hủy lịch đang chờ xác nhận hoặc đã xác nhận, nhưng phải hủy trước giờ bắt đầu ít nhất 60 phút. Bạn mở ‘Lịch hẹn’, chọn buổi cần hủy và nhập lý do."
+    },
+    {
+      "id": "CH031",
+      "title": "Hủy sát giờ",
+      "examples": [
+        "Còn 30 phút có hủy được không?",
+        "Sao nút hủy không dùng được?"
+      ],
+      "answer": "Hệ thống không cho hội viên tự hủy khi còn dưới 60 phút trước giờ bắt đầu. Bạn có thể liên hệ PT hoặc lễ tân để trao đổi; mình chưa có thông tin xác nhận về cách xử lý ngoại lệ."
+    },
+    {
+      "id": "CH032",
+      "title": "Thời điểm trừ lượt PT",
+      "examples": [
+        "Đặt lịch có bị trừ buổi không?",
+        "Khi nào mất một lượt PT?"
+      ],
+      "answer": "Khi đặt lịch, hệ thống giữ lượt khả dụng cho yêu cầu của bạn. Một lượt PT chỉ bị trừ khi PT đánh dấu buổi tập đã hoàn thành."
+    },
+    {
+      "id": "CH033",
+      "title": "Hủy hợp lệ có bị trừ lượt không",
+      "examples": [
+        "Hủy lịch có mất buổi PT không?"
+      ],
+      "answer": "Thao tác hủy lịch hợp lệ không trừ lượt PT trong hệ thống. Lịch bị hủy cũng không còn được tính vào số lượt đang được giữ."
+    },
+    {
+      "id": "CH034",
+      "title": "PT từ chối hoặc hủy lịch",
+      "examples": [
+        "PT hủy rồi làm sao?",
+        "Yêu cầu của tôi bị từ chối"
+      ],
+      "answer": "Bạn xem lý do trong lịch hẹn hoặc thông báo, rồi chọn một khung giờ khả dụng khác để gửi yêu cầu mới. Lịch bị từ chối hoặc bị PT hủy không bị trừ lượt như một buổi đã hoàn thành."
+    },
+    {
+      "id": "CH035",
+      "title": "Đổi lịch",
+      "examples": [
+        "Dời buổi tập sang ngày khác",
+        "Đổi PT cho lịch đã đặt"
+      ],
+      "answer": "Hệ thống hiện chưa có thao tác đổi trực tiếp lịch hội viên đã đặt. Nếu lịch còn đủ điều kiện hủy, bạn có thể hủy lịch cũ rồi gửi yêu cầu mới với PT và khung giờ mong muốn."
+    },
+    {
+      "id": "CH036",
+      "title": "Đánh giá PT",
+      "examples": [
+        "Đánh giá huấn luyện viên thế nào?",
+        "Sửa đánh giá được không?"
+      ],
+      "answer": "Sau khi buổi tập được đánh dấu hoàn thành, bạn có thể đánh giá từ 1 đến 5 sao và thêm nhận xét tại lịch hẹn. Mỗi buổi có một đánh giá; hệ thống hỗ trợ cập nhật đánh giá đã gửi."
+    },
+    {
+      "id": "CH037",
+      "title": "Gửi yêu cầu bảo lưu",
+      "examples": [
+        "Tôi muốn nghỉ một thời gian",
+        "Bảo lưu gói thế nào?"
+      ],
+      "answer": "Nếu có gói đang hoạt động, bạn mở ‘Tài khoản’ → ‘Bảo lưu gói tập’ hoặc ‘Trang chủ’ → ‘Bảo lưu’. Chọn ngày bắt đầu, ngày kết thúc, nhập lý do và gửi yêu cầu để quản trị viên xét duyệt."
+    },
+    {
+      "id": "CH038",
+      "title": "Thời gian bảo lưu tối đa",
+      "examples": [
+        "Bảo lưu tối đa bao lâu?",
+        "Nghỉ bốn tháng được không?"
+      ],
+      "answer": "Mỗi yêu cầu bảo lưu phải tối thiếu 6 tháng."
+    },
+    {
+      "id": "CH039",
+      "title": "Gửi xong có bảo lưu ngay không",
+      "examples": [
+        "Gửi đơn là gói dừng ngay à?",
+        "Ai duyệt bảo lưu?"
+      ],
+      "answer": "Gửi yêu cầu chưa đồng nghĩa được bảo lưu. Yêu cầu ở trạng thái chờ xử lý và cần quản trị viên phê duyệt hoặc từ chối. Hệ thống có thông báo khi yêu cầu được xử lý."
+    },
+    {
+      "id": "CH040",
+      "title": "Dùng gói khi đang bảo lưu",
+      "examples": [
+        "Đang bảo lưu có vào tập được không?",
+        "Bảo lưu có đặt PT được không?"
+      ],
+      "answer": "Gói đang bảo lưu không đáp ứng điều kiện gói đang hoạt động để đặt PT hoặc tạo QR vào tập. Nếu cần sử dụng lại, bạn hãy liên hệ lễ tân hoặc quản trị viên để kiểm tra trạng thái."
+    },
+    {
+      "id": "CH041",
+      "title": "Lấy QR ra vào",
+      "examples": [
+        "Lấy QR ở đâu?",
+        "Check-in bằng điện thoại thế nào?"
+      ],
+      "answer": "Bạn mở ‘Trang chủ’ và chọn ‘Check-in / Out’ để hiển thị mã QR. Hồ sơ hội viên phải đang hoạt động và có gói đang hoạt động trong thời hạn sử dụng để tạo mã."
+    },
+    {
+      "id": "CH042",
+      "title": "QR hết hạn",
+      "examples": [
+        "QR dùng được bao lâu?",
+        "Mã QR không quét được"
+      ],
+      "answer": "Mã QR có hiệu lực 30 giây và được dùng một lần. Nếu mã hết hạn hoặc đã dùng, bạn hãy lấy mã mới trong ‘Check-in / Out’."
+    },
+    {
+      "id": "CH043",
+      "title": "Check-out",
+      "examples": [
+        "Ra về có cần quét không?",
+        "Check-out như thế nào?"
+      ],
+      "answer": "Luồng QR của hệ thống ghi nhận check-in khi bạn chưa có lượt vào đang mở. Nếu đang có lượt vào chưa check-out, quét một mã mới hợp lệ qua luồng cổng sẽ ghi nhận check-out."
+    },
+    {
+      "id": "CH044",
+      "title": "Không có điện thoại hoặc lỗi QR",
+      "examples": [
+        "Quên điện thoại có vào được không?",
+        "QR lỗi thì làm sao?"
+      ],
+      "answer": "Bạn có thể nhờ lễ tân kiểm tra và hỗ trợ check-in thủ công bằng số điện thoại hoặc mã hội viên. Hệ thống vẫn kiểm tra hồ sơ đang hoạt động, gói còn hiệu lực và lượt vào trước đã được check-out."
+    },
+    {
+      "id": "CH045",
+      "title": "Xem lịch sử tập",
+      "examples": [
+        "Xem những lần đi tập ở đâu?",
+        "Lịch sử ra vào của tôi"
+      ],
+      "answer": "Bạn mở ‘Tài khoản’ → ‘Lịch sử tập luyện’ hoặc ‘Trang chủ’ → ‘Lịch sử tập’. Màn hình này hiển thị lịch sử check-in/check-out đã được ghi nhận."
+    },
+    {
+      "id": "CH046",
+      "title": "Nhập và xem chỉ số cơ thể",
+      "examples": [
+        "Nhập cân nặng ở đâu?",
+        "Xem InBody cũ thế nào?"
+      ],
+      "answer": "Bạn chọn ‘Trang chủ’ → ‘Đo InBody’ để nhập chỉ số cơ thể. Để xem các lần đã lưu, mở ‘Tài khoản’ → ‘Lịch sử đo InBody’. Hệ thống lưu các thông tin như cân nặng, tỷ lệ mỡ và khối lượng cơ."
+    },
+    {
+      "id": "CH047",
+      "title": "BMI chưa hiển thị",
+      "examples": [
+        "Sao tôi chưa có BMI?",
+        "BMI lấy từ đâu?"
+      ],
+      "answer": "BMI trong hồ sơ được tính từ chiều cao đã lưu và cân nặng của lần ghi nhận gần nhất. Nếu thiếu chiều cao hoặc cân nặng, chỉ số chưa hiển thị. Bạn có thể nhập cân nặng và nhờ nhân viên kiểm tra thông tin chiều cao."
+    },
+    {
+      "id": "CH048",
+      "title": "Xem thông báo",
+      "examples": [
+        "PT xác nhận có báo không?",
+        "Xem thông báo ở đâu?"
+      ],
+      "answer": "Bạn mở mục ‘Thông báo’ để xem cập nhật về lịch PT và kết quả xử lý bảo lưu. Hệ thống có thông báo trong ứng dụng cho các sự kiện này."
+    },
+    {
+      "id": "CH049",
+      "title": "PT tạo lịch khả dụng",
+      "examples": [
+        "Tôi là PT, đăng giờ rảnh ở đâu?"
+      ],
+      "answer": "Bạn mở mục ‘Khả dụng’ để quản lý khung giờ. Hệ thống hỗ trợ tạo lịch lặp theo khoảng ngày, các ngày trong tuần và giờ bắt đầu/kết thúc; đồng thời có thao tác sửa, xóa, chặn hoặc mở lại khung giờ theo điều kiện hệ thống."
+    },
+    {
+      "id": "CH050",
+      "title": "PT xử lý và hoàn thành lịch",
+      "examples": [
+        "PT xác nhận yêu cầu ở đâu?",
+        "Khi nào hoàn thành buổi tập?"
+      ],
+      "answer": "Bạn xem yêu cầu trong phần ‘Yêu cầu’ hoặc ‘Lịch dạy’, rồi xác nhận hoặc từ chối kèm lý do. Buổi đã xác nhận chỉ được đánh dấu hoàn thành sau giờ kết thúc; khi hoàn thành, hệ thống trừ một lượt PT của hội viên."
+    },
+    {
+      "id": "CH051",
+      "title": "Nhân viên quản lý hội viên",
+      "examples": [
+        "Lễ tân thêm hội viên thế nào?",
+        "Cập nhật hồ sơ ở đâu?"
+      ],
+      "answer": "Bạn sử dụng Web Console, vào phần quản lý hội viên để tạo hoặc cập nhật hồ sơ và đăng ký gói cho hội viên. Các chức năng vận hành đầy đủ được cung cấp trên Web Console."
+    },
+    {
+      "id": "CH052",
+      "title": "Quyền quản lý gói và PT",
+      "examples": [
+        "Lễ tân có tạo gói không?",
+        "Ai quản lý tài khoản PT?"
+      ],
+      "answer": "Quản trị viên có quyền quản lý gói tập và tài khoản PT. Lễ tân có thể thực hiện các nghiệp vụ hội viên và vận hành theo quyền được hệ thống cấp."
+    },
+    {
+      "id": "CH053",
+      "title": "Thông tin cần khi đăng ký",
+      "examples": [],
+      "answer": "Hệ thống yêu cầu họ tên, số điện thoại, email hợp lệ, ngày sinh và giới tính. CCCD, địa chỉ và ảnh đại diện là thông tin bổ sung theo biểu mẫu. Bạn cung cấp thông tin cho lễ tân để tạo hồ sơ."
+    },
+    {
+      "id": "CH054",
+      "title": "Số điện thoại hoặc email đã tồn tại",
+      "examples": [],
+      "answer": "Số điện thoại và email phải không trùng tài khoản đã tồn tại. Bạn hãy nhờ lễ tân kiểm tra xem mình đã có hồ sơ hay cần cập nhật thông tin."
+    },
+    {
+      "id": "CH055",
+      "title": "Không nhận email mật khẩu",
+      "examples": [],
+      "answer": "Bạn kiểm tra thư rác và địa chỉ email đăng ký, sau đó liên hệ lễ tân để kiểm tra cấu hình gửi mail và hồ sơ. Mình chưa có công cụ cấp lại mật khẩu hội viên trong cuộc trò chuyện này."
+    },
+    {
+      "id": "CH056",
+      "title": "Đăng nhập sai",
+      "examples": [],
+      "answer": "Bạn kiểm tra số điện thoại đã đăng ký và mật khẩu, kể cả chữ hoa, chữ thường hoặc khoảng trắng vô tình nhập. Nếu vẫn không đăng nhập được, hãy liên hệ nhân viên hỗ trợ."
+    },
+    {
+      "id": "CH057",
+      "title": "Tài khoản bị khóa",
+      "examples": [],
+      "answer": "Bạn hãy liên hệ lễ tân hoặc quản trị viên để kiểm tra trạng thái tài khoản. Mình không có quyền tự mở khóa hoặc kết luận nguyên nhân từ thông báo này."
+    },
+    {
+      "id": "CH058",
+      "title": "Phiên đăng nhập hết hạn",
+      "examples": [],
+      "answer": "Phiên truy cập có thể đã hết hạn hoặc không còn hợp lệ. Bạn hãy đăng nhập lại để tiếp tục. Việc phiên hết hạn không phải thao tác xóa hồ sơ hoặc lịch hẹn."
+    },
+    {
+      "id": "CH059",
+      "title": "Xác nhận mật khẩu không khớp",
+      "examples": [],
+      "answer": "Bạn nhập lại phần xác nhận đúng từng ký tự của mật khẩu mới."
+    },
+    {
+      "id": "CH060",
+      "title": "Đổi mật khẩu thường xuyên",
+      "examples": [],
+      "answer": "Backend có chức năng đổi mật khẩu. Khi tài khoản đã hoàn tất đổi mật khẩu lần đầu, thao tác đổi tiếp yêu cầu mật khẩu hiện tại và mật khẩu mới có xác nhận khớp."
+    },
+    {
+      "id": "CH061",
+      "title": "Đăng xuất",
+      "examples": [],
+      "answer": "Bạn mở Tài khoản và chọn Đăng xuất. Khi sử dụng lại, bạn đăng nhập bằng tài khoản của mình."
+    },
+    {
+      "id": "CH063",
+      "title": "Chi tiết Standard",
+      "examples": [],
+      "answer": "Gói 3 tháng - Standard có giá 4.990.000đ, thời hạn 90 ngày và 10 buổi PT. Mô tả trong dữ liệu ghi sử dụng toàn bộ thiết bị và có các buổi tập cá nhân với PT."
+    },
+    {
+      "id": "CH064",
+      "title": "Chi tiết Premium",
+      "examples": [],
+      "answer": "Gói 6 tháng - Premium có giá 10.990.000đ, thời hạn 180 ngày và 60 buổi PT. Mô tả ghi sử dụng toàn bộ tiện ích, nhưng danh sách tiện ích cụ thể cần lễ tân xác nhận."
+    },
+    {
+      "id": "CH065",
+      "title": "Chi tiết VIP",
+      "examples": [],
+      "answer": "Gói 12 tháng - VIP Member có giá 19.990.000đ, thời hạn 365 ngày và 120 buổi PT. Bạn có thể mở chi tiết gói để xem mô tả và kiểm tra thông tin trước khi mua."
+    },
+    {
+      "id": "CH066",
+      "title": "Gói một tháng",
+      "examples": [],
+      "answer": "hiện tại chỉ có Standard 90 ngày, Premium 180 ngày và VIP Member 365 ngày. Mình chưa thấy gói một tháng hoặc vé ngày trong dữ liệu."
+    },
+    {
+      "id": "CH067",
+      "title": "Gói không có PT",
+      "examples": [],
+      "answer": "hiện tại các gói đang hoạt động trong dữ liệu hiện đều có buổi PT đi kèm. Bạn có thể hỏi lễ tân về lựa chọn khác."
+    },
+    {
+      "id": "CH068",
+      "title": "Ngân sách 5 triệu",
+      "examples": [],
+      "answer": "Theo giá hiện có, Standard nằm trong ngân sách của bạn: 4.990.000đ, 90 ngày và 10 buổi PT. Bạn muốn xem cách đăng ký hoặc so sánh quyền lợi trước khi chọn không?"
+    },
+    {
+      "id": "CH069",
+      "title": "Nhu cầu 60 buổi PT",
+      "examples": [],
+      "answer": "Premium đang có 60 buổi PT đi kèm, thời hạn 180 ngày và giá 10.990.000đ. Đây là lựa chọn phù hợp với yêu cầu số buổi của bạn trong danh mục hiện tại."
+    },
+    {
+      "id": "CH070",
+      "title": "Mua buổi PT lẻ",
+      "examples": [],
+      "answer": "Hiện tại phòng gym chưa chưa được mua buổi PT lẻ hoặc nạp thêm lượt PT riêng."
+    },
+    {
+      "id": "CH071",
+      "title": "Gói theo ngày hay tháng",
+      "examples": [],
+      "answer": "Tên gói là Standard 3 tháng, nhưng hệ thống lưu thời hạn 90 ngày. Premium lưu 180 ngày và VIP lưu 365 ngày. Bạn nên xem ngày hết hạn thực tế sau khi gói được đăng ký."
+    },
+    {
+      "id": "CH072",
+      "title": "Thời điểm bắt đầu gói online",
+      "examples": [],
+      "answer": "Quý khách có thể đi tập được trong thời gian gói hoạt động."
+    },
+    {
+      "id": "CH074",
+      "title": "Chuyển nhượng gói",
+      "examples": [],
+      "answer": "Hệ thống hiện không cho phép chuyển gói hoặc buổi PT cho người khác. Bạn có thể hỏi lễ tân để biết thêm chi tiết"
+    },
+    {
+      "id": "CH075",
+      "title": "Hủy và hoàn tiền",
+      "examples": [],
+      "answer": "Hệ thống hiện không hỗ trợ chức năng tự hủy gói tập hoặc hoàn tiền trực tuyến trên ứng dụng. Vui lòng liên hệ trực tiếp quầy lễ tân để được tư vấn và hỗ trợ."
+    },
+    {
+      "id": "CH078",
+      "title": "Thời hạn liên kết thanh toán",
+      "examples": [],
+      "answer": "Khi tạo liên kết, hệ thống đặt thời gian hết hạn giao dịch sau 15 phút. Nếu trang báo hết hạn, bạn kiểm tra trạng thái giao dịch cũ trước khi tạo yêu cầu mới."
+    },
+    {
+      "id": "CH079",
+      "title": "Hủy màn thanh toán",
+      "examples": [],
+      "answer": "Mở hoặc đóng trang thanh toán chưa đủ để xác nhận mua thành công. Gói cần được hệ thống xác thực kết quả thành công và chuyển sang hoạt động. Bạn hãy xem trạng thái trong Tài khoản."
+    },
+    {
+      "id": "CH080",
+      "title": "Thanh toán báo thất bại",
+      "examples": [],
+      "answer": "Bạn giữ mã giao dịch và thời điểm thanh toán rồi liên hệ lễ tân để đối soát. Mình chưa có công cụ xác nhận khoản tiền này; bạn nên kiểm tra giao dịch cũ trước khi thanh toán lại."
+    },
+    {
+      "id": "CH082",
+      "title": "Trả góp",
+      "examples": [],
+      "answer": "Mình chưa có chức năng hoặc chính sách trả góp, đặt cọc được xác nhận trong hệ thống. Bạn hãy hỏi lễ tân."
+    },
+    {
+      "id": "CH083",
+      "title": "Tiền mặt và chuyển khoản trực tiếp",
+      "examples": [],
+      "answer": "Hệ thống có nghiệp vụ nhân viên đăng ký gói cho hội viên, nhưng mình chưa có chính sách thu tiền mặt hoặc chuyển khoản tại quầy được xác nhận. Bạn hãy hỏi lễ tân về cách thanh toán."
+    },
+    {
+      "id": "CH085",
+      "title": "Danh sách PT",
+      "examples": [],
+      "answer": "có 9 hồ sơ PT đang hoạt động: Bùi Quốc Khánh, Đặng Thu Hà, Huỳnh Ngọc Mai, Lê Thảo Vy, Nguyễn Hoàng Long, Phạm Đức Anh, Phan Anh Khoa, Trần Minh Quân và Võ Thanh Tùng. Bạn muốn chọn theo chuyên môn nào?"
+    },
+    {
+      "id": "CH086",
+      "title": "PT tăng cơ",
+      "examples": [],
+      "answer": "Theo hồ sơ hiện có, Nguyễn Hoàng Long có chuyên môn tăng cơ và sức mạnh, kinh nghiệm 4 năm, hồ sơ ghi chứng chỉ NASM Certified Personal Trainer. Bạn xem lịch khả dụng trong mục PT để chọn giờ."
+    },
+    {
+      "id": "CH087",
+      "title": "PT giảm mỡ",
+      "examples": [],
+      "answer": "Trần Minh Quân có chuyên môn giảm mỡ, kinh nghiệm 5 năm; hồ sơ ghi ACE Certified Personal Trainer. Bạn có thể xem lịch khả dụng và trao đổi mục tiêu với PT."
+    },
+    {
+      "id": "CH088",
+      "title": "PT Yoga",
+      "examples": [],
+      "answer": "Lê Thảo Vy có chuyên môn Yoga và giãn cơ, kinh nghiệm 6 năm; hồ sơ ghi NASM Certified Personal Trainer. Bạn có thể xem hồ sơ và lịch khả dụng."
+    },
+    {
+      "id": "CH089",
+      "title": "PT phục hồi vận động",
+      "examples": [],
+      "answer": "Bùi Quốc Khánh có chuyên môn phục hồi vận động trong hồ sơ, kinh nghiệm 10 năm; hồ sơ ghi NASM Certified Personal Trainer. Nếu bạn có chấn thương hoặc bệnh lý, cần trao đổi với người có chuyên môn phù hợp trước khi tập."
+    },
+    {
+      "id": "CH090",
+      "title": "PT Cardio",
+      "examples": [],
+      "answer": "Đặng Thu Hà có chuyên môn Cardio, kinh nghiệm 11 năm; hồ sơ ghi ACE Certified Personal Trainer. Bạn có thể xem các khung giờ khả dụng để chọn lịch."
+    },
+    {
+      "id": "CH091",
+      "title": "PT dinh dưỡng",
+      "examples": [],
+      "answer": "Huỳnh Ngọc Mai có chuyên môn dinh dưỡng thể thao, kinh nghiệm 9 năm; hồ sơ ghi ACE Certified Personal Trainer. Bạn có thể trao đổi nhu cầu với PT; mình chưa có thực đơn cá nhân của bạn trong hệ thống."
+    },
+    {
+      "id": "CH092",
+      "title": "PT thể lực chức năng",
+      "examples": [],
+      "answer": "Phạm Đức Anh có chuyên môn thể lực chức năng, kinh nghiệm 7 năm; hồ sơ ghi ACE Certified Personal Trainer. Bạn xem hồ sơ và giờ khả dụng trong mục PT."
+    },
+    {
+      "id": "CH093",
+      "title": "PT thể hình nâng cao",
+      "examples": [],
+      "answer": "Phan Anh Khoa có chuyên môn thể hình nâng cao, kinh nghiệm 12 năm; hồ sơ ghi NASM Certified Personal Trainer. Bạn có thể trao đổi kinh nghiệm tập và mục tiêu trước khi chọn lịch."
+    },
+    {
+      "id": "CH094",
+      "title": "PT Calisthenics",
+      "examples": [],
+      "answer": "Võ Thanh Tùng có chuyên môn Calisthenics, kinh nghiệm 8 năm; hồ sơ ghi NASM Certified Personal Trainer. Bạn xem lịch khả dụng trong ứng dụng."
+    },
+    {
+      "id": "CH096",
+      "title": "Không thấy khung giờ",
+      "examples": [],
+      "answer": "Bạn có thể xem ngày khác hoặc chọn PT khác. Danh sách khả dụng chỉ hiển thị các slot phù hợp theo dữ liệu trả về."
+    },
+    {
+      "id": "CH097",
+      "title": "Khung giờ vừa bị giữ",
+      "examples": [],
+      "answer": "Khung giờ có thể đã được người khác gửi yêu cầu trước. Bạn tải lại lịch và chọn khung giờ khả dụng khác."
+    },
+    {
+      "id": "CH098",
+      "title": "Trùng lịch",
+      "examples": [],
+      "answer": "Hệ thống không cho tạo lịch trùng thời gian với lịch của bạn đang chờ hoặc đã xác nhận. Bạn cần chọn giờ khác."
+    },
+    {
+      "id": "CH100",
+      "title": "Đúng mốc hủy 60 phút",
+      "examples": [],
+      "answer": "Bạn cần hủy trước ít nhất 60 phút, tức không muộn hơn 17 giờ theo thời gian hệ thống. Bạn nên thao tác sớm để tránh yêu cầu đến máy chủ sau mốc này."
+    },
+    {
+      "id": "CH101",
+      "title": "PT chưa xác nhận nhưng sát giờ",
+      "examples": [],
+      "answer": "Quy tắc hủy trước ít nhất 60 phút cũng áp dụng cho lịch đang chờ xác nhận. Khi còn dưới 60 phút, hệ thống không cho hội viên tự hủy."
+    },
+    {
+      "id": "CH102",
+      "title": "Lịch EXPIRED",
+      "examples": [],
+      "answer": "Lịch EXPIRED là yêu cầu chờ mà PT chưa xử lý trước giờ bắt đầu. Đây là trạng thái của lịch hẹn, khác với trạng thái hết hạn của gói tập."
+    },
+    {
+      "id": "CH103",
+      "title": "PT chưa bấm hoàn thành",
+      "examples": [],
+      "answer": "Bạn chỉ đánh giá khi lịch đã được đánh dấu hoàn thành. Nếu buổi đã kết thúc nhưng vẫn chưa cập nhật, bạn có thể trao đổi với PT để kiểm tra."
+    },
+    {
+      "id": "CH104",
+      "title": "Đánh giá lặp",
+      "examples": [],
+      "answer": "Mỗi buổi có một đánh giá. Nếu đã gửi, bạn có thể cập nhật đánh giá cũ thay vì tạo thêm đánh giá mới."
+    },
+    {
+      "id": "CH105",
+      "title": "Nhận xét đánh giá",
+      "examples": [],
+      "answer": "Bạn có thể chọn từ 1 đến 5 sao; nhận xét là phần bổ sung và có thể để trống."
+    },
+    {
+      "id": "CH106",
+      "title": "Vắng buổi PT",
+      "examples": [],
+      "answer": "Code trừ lượt khi PT đánh dấu buổi tập hoàn thành, nhưng mình chưa có chính sách được xác nhận về vắng mặt. Bạn hãy trao đổi với PT hoặc lễ tân để biết cách xử lý buổi của mình."
+    },
+    {
+      "id": "CH107",
+      "title": "Mua gói không đủ lượt",
+      "examples": [],
+      "answer": "Khi không còn lượt PT khả dụng, bạn không thể tạo lịch PT mới bằng gói đó. Bạn có thể trao đổi với lễ tân về lựa chọn tiếp theo."
+    },
+    {
+      "id": "CH108",
+      "title": "Phí bảo lưu",
+      "examples": [],
+      "answer": "Bảo lưu không mất phí theo chính sách phòng gym."
+    },
+    {
+      "id": "CH110",
+      "title": "Lý do bảo lưu",
+      "examples": [],
+      "answer": "Có. Bạn cần chọn ngày bắt đầu, ngày kết thúc và nhập lý do để gửi yêu cầu."
+    },
+    {
+      "id": "CH111",
+      "title": "Bảo lưu bốn tháng",
+      "examples": [],
+      "answer": "Theo chính sách, bạn cần bảo lưu tối thiểu là 6 tháng."
+    },
+    {
+      "id": "CH113",
+      "title": "Bảo lưu chưa được duyệt",
+      "examples": [],
+      "answer": "Việc gửi đơn chỉ tạo yêu cầu chờ xử lý. Bạn kiểm tra trạng thái gói hiện tại; mình không coi đơn chờ là bảo lưu đã được phê duyệt."
+    },
+    {
+      "id": "CH116",
+      "title": "Tự mở lại sau bảo lưu",
+      "examples": [],
+      "answer": "Sau hết thời gian bảo lưu, trạng thái gói tập của bạn sẽ hoạt động, trong thời gian này bạn có thể tới đi tập bình thường"
+    },
+    {
+      "id": "CH119",
+      "title": "Bảo lưu bị từ chối",
+      "examples": [],
+      "answer": "Hệ thống có thông báo từ chối kèm lý do. Bạn mở Thông báo để kiểm tra; nếu cần trao đổi thêm, liên hệ lễ tân."
+    },
+    {
+      "id": "CH120",
+      "title": "QR bị dùng",
+      "examples": [],
+      "answer": "Không nên dùng QR cũ. Mã chỉ có hiệu lực 30 giây, dùng một lần và có thể đã bị vô hiệu hóa khi bạn tạo mã mới. Bạn mở Check-in / Out để lấy mã hiện tại."
+    },
+    {
+      "id": "CH122",
+      "title": "QR gói chưa bắt đầu",
+      "examples": [],
+      "answer": "Để tạo QR, gói còn phải nằm trong khoảng ngày sử dụng. Trạng thái ACTIVE chưa đủ nếu hôm nay chưa đến ngày bắt đầu hoặc đã qua ngày hết hạn."
+    },
+    {
+      "id": "CH124",
+      "title": "QR có trừ PT",
+      "examples": [],
+      "answer": "Luồng QR ghi nhận ra vào, không trừ lượt PT. Lượt PT được trừ khi PT đánh dấu lịch tập đã hoàn thành."
+    },
+    {
+      "id": "CH125",
+      "title": "Dùng QR người khác",
+      "examples": [],
+      "answer": "QR được tạo cho hồ sơ hội viên cụ thể. Bạn cần dùng tài khoản và mã của mình; mình chưa có chính sách cho phép dùng chung gói hoặc QR."
+    },
+    {
+      "id": "CH132",
+      "title": "Công thức BMI",
+      "examples": [],
+      "answer": "BMI được tính bằng cân nặng của lần ghi nhận gần nhất chia cho bình phương chiều cao tính bằng mét. Kết quả trong hồ sơ được làm tròn một chữ số thập phân."
+    },
+    {
+      "id": "CH135",
+      "title": "Dữ liệu chưa có",
+      "examples": [],
+      "answer": "hệ thống chưa có lịch sử chỉ số cho hồ sơ của bạn. Điều đó không khẳng định bạn chưa từng đo ở ngoài hệ thống."
+    },
+    {
+      "id": "CH137",
+      "title": "Thông báo đã đọc",
+      "examples": [],
+      "answer": "Hệ thống có chức năng đánh dấu thông báo đã đọc và đếm thông báo chưa đọc cho tài khoản đang đăng nhập."
+    },
+    {
+      "id": "CH139",
+      "title": "Không tải được dữ liệu",
+      "examples": [],
+      "answer": "Lỗi tải dữ liệu chưa chứng minh dữ liệu đã mất. Bạn kiểm tra kết nối, tải lại và đăng nhập lại nếu phiên không còn hợp lệ. Nếu vẫn lỗi, hãy liên hệ nhân viên kèm nội dung thông báo."
+    },
+    {
+      "id": "CH152",
+      "title": "Đặt lớp nhóm",
+      "examples": [],
+      "answer": "Hiện tại phòng chỉ có tập gym, chưa có các lớp Yoga, Group-X hay bể bơi."
+    },
+    {
+      "id": "CH153",
+      "title": "Độ đông phòng tập",
+      "examples": [],
+      "answer": "Bạn có thể liên hệ lễ tân để xác thực chính xác tình hình phòng gym hiện tại."
+    },
+    {
+      "id": "CH154",
+      "title": "Cam kết hiệu quả",
+      "examples": [],
+      "answer": "Gói Premium hiện có 180 ngày và 60 buổi PT. Bạn có thể trao đổi mục tiêu và tình trạng hiện tại với PT."
+    },
+    {
+      "id": "CH155",
+      "title": "Tập khi đau hoặc chấn thương",
+      "examples": [],
+      "answer": "Mình chưa có đủ thông tin và chức năng đánh giá sức khỏe để đề xuất bài tập cho tình trạng này. Bạn nên trao đổi với người có chuyên môn phù hợp trước khi tập."
+    }
+  ]
+}
+

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đánh giá PT - PulseFit</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="app-page"><div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('trainer-reviews')}"></aside>
+  <main class="app-main">
+    <header class="content-header"><div><span class="eyebrow">Đánh giá chất lượng</span><h1>Đánh giá Personal Trainer</h1><p>Tổng hợp điểm sao và phản hồi của hội viên sau các buổi tập hoàn thành.</p></div></header>
+    <div class="alert alert--error" th:if="${errorMessage != null}" th:text="${errorMessage}">Không thể tải đánh giá.</div>
+    <section class="review-kpis" th:if="${stats != null}">
+      <article><small>Tổng đánh giá</small><strong th:text="${stats.totalReviews()}">0</strong></article>
+      <article><small>Điểm trung bình</small><strong th:text="${stats.averageRating() + ' / 5'}">0 / 5</strong></article>
+      <article><small>Đánh giá 5 sao</small><strong th:text="${stats.fiveStarReviews()}">0</strong></article>
+      <article><small>Có phản hồi</small><strong th:text="${stats.reviewsWithComment()}">0</strong></article>
+    </section>
+    <form class="history-filters" method="get" th:action="@{/admin/trainer-reviews}">
+      <label class="search-box"><span>⌕</span><input name="query" th:value="${query}" placeholder="Tìm PT, hội viên hoặc nội dung phản hồi..."></label>
+      <select name="trainerId"><option value="">Tất cả PT</option><option th:each="trainer : ${trainers}" th:value="${trainer.id()}" th:text="${trainer.fullName()}" th:selected="${trainer.id() == selectedTrainerId}"></option></select>
+      <select name="rating"><option value="">Tất cả điểm sao</option><option th:each="star : ${#numbers.sequence(5, 1)}" th:value="${star}" th:text="${star + ' sao'}" th:selected="${selectedRating == star.toString()}"></option></select>
+      <button class="filter-button" type="submit">Lọc</button><a class="clear-filter" th:href="@{/admin/trainer-reviews}">Đặt lại</a>
+    </form>
+    <section class="table-card"><div class="table-summary"><strong>Phản hồi từ hội viên</strong><span th:if="${stats != null}" th:text="${' — ' + stats.totalReviews() + ' đánh giá'}"> — 0 đánh giá</span></div>
+      <div class="table-scroll"><table class="member-table review-table"><thead><tr><th>PT</th><th>Hội viên</th><th>Điểm đánh giá</th><th>Phản hồi</th><th>Ngày gửi</th></tr></thead>
+        <tbody th:if="${reviews != null}"><tr th:each="reviewItem : ${reviews.reviews()}">
+          <td><div class="member-cell"><img th:if="${reviewItem.trainerAvatarUrl() != null and !reviewItem.trainerAvatarUrl().isBlank()}" th:src="${reviewItem.trainerAvatarUrl()}" alt="" loading="lazy" decoding="async"><span th:unless="${reviewItem.trainerAvatarUrl() != null and !reviewItem.trainerAvatarUrl().isBlank()}" th:text="${#strings.substring(reviewItem.trainerName(), 0, 1)}">P</span><div><strong th:text="${reviewItem.trainerName()}">PT</strong><small>Huấn luyện viên</small></div></div></td>
+          <td><strong th:text="${reviewItem.memberName()}">Hội viên</strong><small th:text="${reviewItem.memberPhone()}">090...</small></td>
+          <td><span class="review-stars"><span th:each="star : ${#numbers.sequence(1, 5)}" th:text="${star <= reviewItem.ratingStars() ? '★' : '☆'}">★</span></span><small th:text="${reviewItem.ratingStars() + '/5 điểm'}">5/5 điểm</small></td>
+          <td><span th:if="${reviewItem.comment() != null and !reviewItem.comment().isBlank()}" th:text="${reviewItem.comment()}">Phản hồi</span><span th:unless="${reviewItem.comment() != null and !reviewItem.comment().isBlank()}" style="color:var(--muted);">Hội viên không để lại phản hồi.</span></td>
+          <td><span th:text="${#temporals.format(reviewItem.createdAt(), 'dd/MM/yyyy HH:mm')}">01/10/2026 08:00</span></td>
+        </tr><tr th:if="${reviews.reviews().isEmpty()}"><td colspan="5" class="empty-state">Chưa có đánh giá phù hợp.</td></tr></tbody>
+        <tbody th:unless="${reviews != null}"><tr><td colspan="5" class="empty-state">Chưa thể tải danh sách đánh giá.</td></tr></tbody>
+      </table></div>
+    </section>
+  </main>
+</div></body></html>

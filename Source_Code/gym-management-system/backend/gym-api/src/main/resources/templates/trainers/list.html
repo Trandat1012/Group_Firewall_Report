@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý PT - PulseFit</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('trainers')}"></aside>
+  <main class="app-main">
+    <header class="content-header">
+      <div><span class="eyebrow">Huấn luyện viên</span><h1>Quản lý PT</h1><p>Tạo tài khoản và quản lý hồ sơ huấn luyện viên.</p></div>
+      <a class="primary-button content-header__action" th:href="${basePath + '/trainers/new'}">+ Thêm PT</a>
+    </header>
+
+    <div th:if="${successMessage}" class="alert alert--success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert--error" th:text="${errorMessage}"></div>
+
+    <form class="member-filters trainer-filters" method="get" th:action="${basePath + '/trainers'}">
+      <label class="search-box"><span>⌕</span><input name="query" th:value="${query}" placeholder="Tìm theo tên, SĐT, email hoặc chuyên môn"></label>
+      <select name="accountStatus">
+        <option value="">Tất cả trạng thái tài khoản</option>
+        <option value="ACTIVE" th:selected="${accountStatus == 'ACTIVE'}">Đang hoạt động</option>
+        <option value="INACTIVE" th:selected="${accountStatus == 'INACTIVE'}">Ngừng hoạt động</option>
+      </select>
+      <button class="filter-button" type="submit">Lọc</button>
+      <a class="clear-filter" th:href="${basePath + '/trainers'}">Đặt lại</a>
+    </form>
+
+    <section class="table-card" th:if="${trainers != null}">
+      <div class="table-summary"><strong th:text="${#lists.size(trainers)}">0</strong> huấn luyện viên</div>
+      <div class="table-scroll">
+        <table class="member-table">
+          <thead><tr><th>Huấn luyện viên</th><th>Liên hệ</th><th>Chuyên môn</th><th>Kinh nghiệm</th><th>Trạng thái</th><th>Đánh giá</th><th></th></tr></thead>
+          <tbody>
+          <tr th:each="trainer : ${trainers}">
+            <td><div class="member-cell">
+              <img th:if="${trainer.avatarUrl != null and !trainer.avatarUrl.isBlank()}" th:src="${trainer.avatarUrl}" alt="Ảnh PT">
+              <span th:unless="${trainer.avatarUrl != null and !trainer.avatarUrl.isBlank()}" th:text="${#strings.substring(trainer.fullName, 0, 1)}">P</span>
+              <div><strong th:text="${trainer.fullName}">Họ tên</strong><small th:text="${'Vào làm: ' + #temporals.format(trainer.hireDate, 'dd/MM/yyyy')}">Ngày vào làm</small></div>
+            </div></td>
+            <td><strong th:text="${trainer.phone}">SĐT</strong><small th:text="${trainer.email}">Email</small></td>
+            <td th:text="${trainer.specialization}">Chuyên môn</td>
+            <td th:text="${trainer.experienceYears + ' năm'}">0 năm</td>
+            <td><span class="status-badge" th:classappend="${trainer.active ? ' status-active' : ' status-inactive'}" th:text="${trainer.active ? 'Đang hoạt động' : 'Ngừng hoạt động'}">Trạng thái</span></td>
+            <td th:text="${trainer.reviewCount > 0 ? #numbers.formatDecimal(trainer.averageRating, 1, 1) + '/5 (' + trainer.reviewCount + ')' : 'Chưa có'}">Chưa có</td>
+            <td><a class="table-action" th:href="${basePath + '/trainers/' + trainer.id}">Xem chi tiết →</a></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(trainers)}"><td colspan="7" class="empty-state">Chưa có tài khoản PT. Hãy tạo PT đầu tiên.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chi tiết lễ tân - PulseFit</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body class="app-page"><div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('receptionists')}"></aside>
+  <main class="app-main">
+    <header class="content-header compact"><div><a class="back-link" th:href="@{/admin/receptionists}">← Danh sách lễ tân</a><h1>Chi tiết lễ tân</h1></div><a class="primary-button content-header__action" th:href="@{/admin/receptionists/{id}/edit(id=${receptionist.id})}">Chỉnh sửa hồ sơ</a></header>
+    <div th:if="${successMessage}" class="alert alert--success" th:text="${successMessage}"></div>
+    <div th:if="${warningMessage}" class="alert" role="status" th:text="${warningMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert--error" th:text="${errorMessage}"></div>
+    <section class="member-profile-card">
+      <div class="profile-heading"><div><h2 th:text="${receptionist.fullName}"></h2><span class="status-badge" th:classappend="${receptionist.active and !receptionist.locked ? ' status-active' : ' status-inactive'}" th:text="${!receptionist.active ? 'Ngừng hoạt động' : (receptionist.locked ? 'Bị khóa' : 'Đang hoạt động')}"></span></div></div>
+      <dl class="profile-details">
+        <div><dt>Số điện thoại đăng nhập</dt><dd th:text="${receptionist.phone}"></dd></div><div><dt>Email</dt><dd th:text="${receptionist.email}"></dd></div>
+        <div><dt>Ngày vào làm</dt><dd th:text="${#temporals.format(receptionist.hireDate, 'dd/MM/yyyy')}"></dd></div>
+        <div><dt>Khóa tài khoản</dt><dd th:text="${receptionist.locked ? 'Đang bị khóa' : 'Không bị khóa'}"></dd></div><div><dt>Mật khẩu</dt><dd th:text="${receptionist.mustChangePassword ? 'Cần đổi mật khẩu tạm' : 'Đã đổi mật khẩu'}"></dd></div>
+        <div><dt>Ngày tạo tài khoản</dt><dd th:text="${#temporals.format(receptionist.createdAt.atZone(T(java.time.ZoneId).of('Asia/Ho_Chi_Minh')), 'dd/MM/yyyy HH:mm')}"></dd></div>
+        <div><dt>Cập nhật tài khoản</dt><dd th:text="${#temporals.format(receptionist.updatedAt.atZone(T(java.time.ZoneId).of('Asia/Ho_Chi_Minh')), 'dd/MM/yyyy HH:mm')}"></dd></div>
+      </dl>
+    </section>
+    <section class="management-actions"><div><h2>Quản lý tài khoản</h2><p>Ngừng hoạt động sẽ thu hồi phiên đăng nhập và giữ hồ sơ cùng lịch sử. Kích hoạt không tự mở khóa tài khoản.</p></div>
+      <div class="action-buttons">
+        <form th:action="@{/admin/receptionists/{id}/active-status(id=${receptionist.id})}" method="post" onsubmit="return confirm('Xác nhận thay đổi trạng thái tài khoản lễ tân?')"><input type="hidden" name="active" th:value="${!receptionist.active}"><button type="submit" th:class="${receptionist.active ? 'danger-button' : 'secondary-button'}" th:text="${receptionist.active ? 'Ngừng hoạt động' : 'Kích hoạt'}"></button></form>
+        <form th:action="@{/admin/receptionists/{id}/reset-password(id=${receptionist.id})}" method="post" onsubmit="return confirm('Cấp mật khẩu tạm mới và thu hồi các phiên đăng nhập hiện tại?')"><button type="submit" class="secondary-button">Cấp lại mật khẩu</button></form>
+      </div>
+    </section>
+  </main>
+</div></body></html>

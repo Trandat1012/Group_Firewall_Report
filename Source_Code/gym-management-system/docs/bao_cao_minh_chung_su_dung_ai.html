@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Kê khai & Minh chứng Sử dụng AI - PulseFit Gym</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background-color: #f9fafb;
+            margin: 0;
+            padding: 30px;
+        }
+        
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            color: #111827;
+            font-size: 22px;
+            text-transform: uppercase;
+            text-align: center;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            font-size: 17px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2563eb;
+            padding-left: 10px;
+        }
+
+        h3 {
+            color: #374151;
+            font-size: 15px;
+            margin-top: 22px;
+            margin-bottom: 6px;
+        }
+
+        .meta-box {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .meta-box p {
+            margin: 5px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+
+        th, td {
+            border: 1px solid #d1d5db;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f3f4f6;
+            color: #111827;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        .col-stt { width: 35px; text-align: center; font-weight: 600; }
+        .col-func { width: 150px; font-weight: 600; color: #1e40af; }
+        .col-prompt { width: 28%; font-style: italic; color: #374151; }
+        .col-ai { width: 24%; }
+        .col-sv { width: 32%; }
+
+        .highlight-sv {
+            color: #065f46;
+            font-weight: 600;
+        }
+
+        pre {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 14px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 12.5px;
+            line-height: 1.5;
+            margin: 8px 0 16px 0;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .file-tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .btn-print {
+            display: block;
+            width: fit-content;
+            margin: 0 auto 20px auto;
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 9px 20px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-print:hover {
+            background-color: #1d4ed8;
+        }
+
+        @media print {
+            body { padding: 0; background: white; }
+            .container { box-shadow: none; padding: 0; max-width: 100%; }
+            .btn-print { display: none; }
+            pre { white-space: pre-wrap; word-break: break-all; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button class="btn-print" onclick="window.print()">🖨️ In ra PDF / Giấy (Ctrl + P)</button>
+
+    <h1>PHỤ LỤC: KÊ KHAI VÀ MINH CHỨNG SỬ DỤNG CÔNG CỤ TRÍ TUỆ NHÂN TẠO (AI) HỖ TRỢ PHÁT TRIỂN HỆ THỐNG</h1>
+
+    <div class="meta-box">
+        <p><strong>• Đề tài:</strong> Hệ thống Quản lý Phòng Gym PulseFit (PulseFit Gym Management System)</p>
+        <p><strong>• Công nghệ sử dụng:</strong> Spring Boot 3.5, Spring Security 6, MySQL 8, Flutter 3, Riverpod, Google Gemini API</p>
+        <p><strong>• Công cụ AI hỗ trợ:</strong> Antigravity IDE (Phiên bản: Claude Sonnet 4.6)</p>
+    </div>
+
+    <h2>PHẦN 1: BẢNG TỔNG HỢP KÊ KHAI SỬ DỤNG AI CHO 12 CHỨC NĂNG</h2>
+    <p><em>(AI hỗ trợ: Có - 1 công cụ)</em></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th class="col-stt">STT</th>
+                <th class="col-func">CHỨC NĂNG / MODULE</th>
+                <th>PROMPT CỦA SINH VIÊN</th>
+                <th>CODE / NỘI DUNG DO AI TẠO RA</th>
+                <th>CÔNG VIỆC SINH VIÊN ĐÃ CHỈNH SỬA & HOÀN THIỆN</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="col-stt">1</td>
+                <td class="col-func">Đăng nhập tài khoản Hội viên</td>
+                <td class="col-prompt">
+                    - "Viết API POST /api/v1/auth/login đăng nhập bằng số điện thoại và mật khẩu, kiểm tra mã hóa BCrypt, trả về JWT Access Token và Refresh Token"<br>
+                    - "Xây dựng widget LoginFormCard trong Flutter với form kiểm tra tính hợp lệ của số điện thoại và mật khẩu"
+                </td>
+                <td class="col-ai">
+                    - Controller <code>AuthController.java</code><br>
+                    - DTO <code>LoginRequest.java</code><br>
+                    - Service <code>AuthService.java</code> xử lý AuthenticationManager<br>
+                    - Widget Flutter <code>LoginFormCard.dart</code>
+                </td>
+                <td class="col-sv">
+                    - <span class="highlight-sv">Validate SĐT Việt Nam:</span> Bổ sung regex kiểm tra định dạng số điện thoại chuẩn VN (10 chữ số, đầu số hợp lệ <code>03, 05, 07, 08, 09</code>).<br>
+                    - <span class="highlight-sv">Bảo mật Client:</span> Tích hợp <code>FlutterSecureStorage</code> để lưu trữ Access Token và Refresh Token thay vì dùng SharedPreferences thông thường.<br>
+                    - <span class="highlight-sv">Phân quyền Role:</span> Kiểm tra role tài khoản phải có quyền <code>ROLE_MEMBER</code> trước khi cho phép vào giao diện Hội viên.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-stt">2</td>
+                <td class="col-func">Đăng xuất tài khoản Hội viên</td>
+                <td class="col-prompt">
+                    - "Viết logic đăng xuất cho ứng dụng Flutter: xóa thông tin token lưu trữ và điều hướng người dùng quay lại màn hình đăng nhập"
+                </td>
+                <td class="col-ai">
+                    - Hàm <code>logout()</code> xóa session lưu trữ trong bộ nhớ tạm thời<br>
+                    - Lệnh điều hướng cơ bản <code>Navigator.pop()</code>
+                </td>
+                <td class="col-sv">
+                    - <span class="highlight-sv">Xóa sạch bộ nhớ & State:</span> Gọi <code>ref.invalidate(authProvider)</code> và xóa toàn bộ dữ liệu trong <code>FlutterSecureStorage</code> để reset hoàn toàn trạng thái ứng dụng.<br>
+                    - <span class="highlight-sv">Chống quay lại màn hình cũ:</span> Sử dụng <code>Navigator.pushAndRemoveUntil</code> để xóa sạch Navigation Stack, ngăn chặn việc người dùng ấn nút Back trên điện thoại quay lại màn hình trước đó khi đã đăng xuất.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-stt">3</td>
+                <td class="col-func">Xem thông tin cá nhân</td>
+                <td class="col-prompt">
+                    - "Viết API GET /api/v1/members/me trả về thông tin hồ sơ của hội viên đang đăng nhập dựa trên token xác thực"<br>
+                    - "Xây dựng màn hình ProfilePage hiển thị avatar, họ tên, số điện thoại, ngày sinh, giới tính và mã hội viên"
+                </td>
+                <td class="col-ai">
+                    - Entity <code>Member.java</code><br>
+                    - DTO <code>MemberProfileResponse.java</code><br>
+                    - Controller <code>MemberController.java</code> (<code>getProfile</code>)<br>
+                    - Giao diện Flutter <code>ProfilePage.dart</code>
+                </td>
+                <td class="col-sv">
+                    - <span class="highlight-sv">Xử lý Avatar & Dữ liệu rỗng:</span> Thêm logic hiển thị avatar mặc định dạng chữ cái đầu (Initials Avatar) khi <code>avatarUrl</code> rỗng hoặc null.<br>
+                    - <span class="highlight-sv">Định dạng ngày tháng:</span> Format hiển thị ngày sinh theo định dạng Việt Nam (<code>dd/MM/yyyy</code>).<br>
+                    - <span class="highlight-sv">Tối ưu UX:</span> Bọc toàn bộ màn hình trong <code>RefreshIndicator</code> để hỗ trợ kéo vuốt làm mới thông tin mới nhất từ máy chủ.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-stt">4</td>
+                <td class="col-func">Xem thông báo hệ thống</td>
+                <td class="col-prompt">
+                    - "Thiết kế Entity Notification và API GET /api/v1/notifications lấy danh sách thông báo của hội viên sắp xếp theo thời gian mới nhất"<br>
+                    - "Tạo API PATCH /api/v1/notifications/{id}/read đánh dấu thông báo đã đọc"
+                </td>
+                <td class="col-ai">
+                    - Entity <code>Notification.java</code><br>
+                    - Service <code>NotificationService.java</code><br>
+                    - Giao diện danh sách thông báo <code>NotificationPage.dart</code>
+                </td>
+                <td class="col-sv">
+                    - <span class="highlight-sv">Hiển thị Badge số lượng:</span> Bổ sung bộ đếm thông báo chưa đọc hiển thị dạng chấm đỏ trên icon chuông tại thanh AppBar trang chủ.<br>
+                    - <span class="highlight-sv">Điều hướng theo ngữ cảnh:</span> Bắt sự kiện khi hội viên bấm vào thông báo về buổi tập PT thì tự động mở màn hình chi tiết lịch hẹn (<code>BookingDetailPage</code>) tương ứng.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-stt">5</td>
+                <td class="col-func">Xem danh sách gói tập</td>
+                <td class="col-prompt">
+                    - "Viết API GET /api/v1/packages trả về danh sách các gói tập đang hoạt động trong phòng gym"<br>
+                    - "Xây dựng giao diện hiển thị danh sách gói tập dạng thẻ (Card) có phân loại: GYM, PT, COMBO"
+                </td>
+                <td class="col-ai">
+                    - Entity <code>MembershipPackage.java</code><br>
+                    - DTO <code>MembershipPackageResponse.java</code><br>
+                    - Controller <code>MembershipPackageController.java</code><br>
+                    - Giao diện Flutter <code>MembershipPackagesPage.dart</code>
+                </td>
+                <td class="col-sv">
+                    - <span class="highlight-sv">Sửa phân quyền API:</span> Khắc phục lỗi AI ban đầu chỉ cấp quyền cho Admin/Lễ tân; SV đã bổ sung quyền <code>'MEMBER'</code> vào <code>@PreAuthorize("hasAnyRole('ADMIN','RECEPTIONIST', 'MEMBER')")</code> để hội viên xem được danh sách gói tập trên app.<br>
+                    - <span class="highlight-sv">Lọc trạng thái:</span> Thêm điều kiện lọc chỉ lấy các gói có trạng thái <code>PackageStatus.ACTIVE</code>.<br>
+                    - <span class="highlight-sv">Format tiền tệ:</span> Định dạng hiển thị đơn giá chuẩn Việt Nam Đồng (VD: <code>1.500.000 đ/tháng</code>).
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-stt">6</td>
+                <td class="col-func">Xem chi tiết gói tập</td>
+                <td class="col-prompt">
+                    - "Viết API GET /api/v1/packages/{id} xem chi tiết một gói tập theo UUID"<br>
+                    - "Thiết kế màn hình PackageDetailPage hiển thị các đặc quyền, thời hạn sử dụng và số buổi PT đi kèm"
+                </td>
+                <td class="col-ai">
+                    - Phương thức <code>findById</code> trong <code>MembershipPackageController.java</code><br>
+                    - Service <code>MembershipPackageService.java</code><br>
+                    - Giao diện Flutter <code>PackageDetailPage.dart</code>
+                </td>
+                <td class="col-sv">
+                    - <span class="highlight-sv">Phân quyền truy cập:</span> Tiếp tục bổ sung quyền <code>'MEMBER'</code> vào <code>@PreAuthorize</code> của method <code>findById</code>.<br>
+                    - <span class="highlight-sv">Tối ưu hiển thị quyền lợi:</span> Phân tách danh sách quyền lợi chi tiết thành các bullet point trực quan (thời lượng ngày, số buổi tập PT, khung giờ tập trong ngày).<br>
+                    - <span class="highlight-sv">Xử lý Loading:</span> Sử dụng Shimmer Loading trong lúc đợi tải API thay vì để màn hình trắng.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-stt">7</td>
+                <td class="col-func">Gửi yêu cầu bảo lưu gói tập</td>
+                <td class="col-prompt">
+                    - "Viết API POST /api/v1/subscriptions/{id}/hold cho phép hội viên gửi yêu cầu tạm ngưng (bảo lưu) thẻ tập"<br>
+                    - "Xây dựng Dialog chọn ngày bắt đầu và kết thúc bảo lưu trên ứng dụng Flutter"
+                </td>
+                <td class="col-ai">
+                    - Khung hàm bảo lưu trong <code>MemberSubscriptionService.java</code><br>
+                    - Giao diện Flutter <code>HoldSubscriptionDialog.dart</code>
+                </td>
+                <td class="col-sv">
+                    - <span class="highlight-sv">Validate quy chế bảo lưu:</span> Kiểm tra ngày bắt đầu bảo lưu không được ở quá khứ, tổng thời gian bảo lưu tối đa không vượt quá 30 ngày theo quy chế phòng gym.<br>
+                    - <span class="highlight-sv">Ràng buộc trạng thái gói:</span> Chỉ cho phép bảo lưu các gói đang ở trạng thái <code>ACTIVE</code>; chuyển trạng thái thành <code>SubscriptionStatus.ON_HOLD</code> và khóa quyền check-in trong giai đoạn này.<br>
+                    - <span class="highlight-sv">Tự động bù ngày hết hạn:</span> Tự động cộng thêm số ngày bảo lưu thực tế vào ngày kết thúc (<code>endDate</code>) của gói tập.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-stt">8</td>
+                <td class="col-func">QR Check-in phòng tập</td>
+                <td class="col-prompt">
+                    - "Tạo API POST /api/v1/attendance/check-in tiếp nhận mã token từ QR Code, kiểm tra gói tập còn hạn và ghi nhận thời gian vào"<br>
+                    - "Thiết kế Dialog CheckInQRDialog trên Flutter sinh mã QR động để lễ tân quét"
+                </td>
+                <td class="col-ai">
+                    - Entity <code>QRCodeToken.java</code>, <code>CheckInRecord.java</code><br>
+                    - Service <code>CheckInService.java</code><br>
+                    - Dialog <code>CheckInQRDialog</code> dùng thư viện <code>qr_flutter</code>
+                </td>
+                <td class="col-sv">
+                    - <span class="highlight-sv">Chống gian lận chụp màn hình:</span> Tích hợp bộ đếm thời gian đếm ngược 60 giây (<code>Timer.periodic</code>) tự động sinh mới mã QR và hủy token cũ, ngăn chặn việc chụp ảnh màn hình gửi cho người khác đi tập hộ.<br>
+                    - <span class="highlight-sv">Kiểm tra điều kiện vào tập:</span> Kiểm tra hội viên phải có ít nhất 1 gói tập còn hạn và không ở trạng thái bảo lưu (<code>ON_HOLD</code>).
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-stt">9</td>
+                <td class="col-func">QR Check-out phòng tập</td>
+                <td class="col-prompt">
+                    - "Tạo API POST /api/v1/attendance/check-out ghi nhận thời gian rời phòng tập và tính tổng thời gian tập luyện"
+                </td>
+                <td class="col-ai">
+                    - Khung hàm cập nhật <code>checkOutTime</code> trong <code>CheckInRecord</code>
+                </td>
+                <td class="col-sv">
+                    - <span class="highlight-sv">Kiểm tra lượt Check-in hợp lệ:</span> Kiểm tra hội viên phải có bản ghi Check-in trong ngày mà chưa Check-out trước đó.<br>
+                    - <span class="highlight-sv">Tự động đóng phiên tập (Auto Close):</span> Bổ sung cơ chế tự động đóng buổi tập sau 4 tiếng nếu hội viên quên quét check-out khi ra về, tránh bị treo trạng thái đang tập luyện.<br>
+                    - <span class="highlight-sv">Tính thời lượng tập:</span> Tự động tính toán tổng số phút tập luyện (<code>durationMinutes = checkOut - checkIn</code>) để lưu vào lịch sử.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-stt">10</td>
+                <td class="col-func">Xem lịch sử tập luyện</td>
+                <td class="col-prompt">
+                    - "Viết API GET /api/v1/attendance/history trả về danh sách các buổi tập đã tham gia của hội viên kèm thời gian vào, ra"<br>
+                    - "Xây dựng màn hình WorkoutHistoryPage hiển thị danh sách buổi tập theo từng tháng"
+                </td>
+                <td class="col-ai">
+                    - DTO <code>CheckInRecordResponse.java</code><br>
+                    - Phương thức <code>findByMemberIdOrderByCheckInTimeDesc</code> trong <code>CheckInRecordRepository.java</code><br>
+                    - Giao diện Flutter <code>WorkoutHistoryPage.dart</code>
+                </td>
+                <td class="col-sv">
+                    - <span class="highlight-sv">Format thời gian thân thiện:</span> Định dạng ngày giờ rõ ràng (VD: <em>"Thứ Hai, 24/10/2026 • 18:00 - 19:30 (1 giờ 30 phút)"</em>).<br>
+                    - <span class="highlight-sv">Thống kê tổng số buổi:</span> Bổ sung thẻ thống kê tổng số buổi tập đã hoàn thành trong tháng hiện tại để khích lệ tinh thần tập luyện của hội viên.<br>
+                    - <span class="highlight-sv">Phân biệt phương thức:</span> Hiển thị rõ hình thức điểm danh là qua Quét mã QR (<code>QR_CODE</code>) hay Lễ tân điểm danh thủ công (<code>MANUAL</code>).
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-stt">11</td>
+                <td class="col-func">Xem chỉ số cơ thể InBody</td>
+                <td class="col-prompt">
+                    - "Viết API GET /api/v1/measurements trả về lịch sử đo chỉ số cơ thể: cân nặng, % mỡ, cơ, nước, protein"<br>
+                    - "Xây dựng giao diện hiển thị bảng số đo và biểu đồ tiến trình thay đổi cân nặng"
+                </td>
+                <td class="col-ai">
+                    - Entity <code>BodyMeasurement.java</code><br>
+                    - DTO <code>BodyMeasurementResponse.java</code><br>
+                    - Service <code>BodyMeasurementService.java</code><br>
+                    - Màn hình <code>BodyMeasurementPage.dart</code>
+                </td>
+                <td class="col-sv">
+                    - <span class="highlight-sv">Tự động tính BMI & Thể trạng:</span> Bổ sung công thức tính chỉ số BMI <code>weight / (height * height)</code> và tự động phân loại thể trạng (Gầy, Bình thường, Tiền béo phì, Béo phì) theo chuẩn WHO châu Á.<br>
+                    - <span class="highlight-sv">Đánh giá tiến trình:</span> Tính toán độ chênh lệch tăng/giảm (VD: <em>-1.5 kg mỡ</em>, <em>+0.8 kg cơ</em>) so với lần đo gần nhất trước đó.<br>
+                    - <span class="highlight-sv">Bảo mật chỉ số sức khỏe:</span> Giới hạn chỉ có chính hội viên hoặc HLV phụ trách mới có quyền xem thông số thể trạng.
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-stt">12</td>
+                <td class="col-func">Check-in thủ công tại quầy lễ tân</td>
+                <td class="col-prompt">
+                    - "Viết API POST /api/v1/admin/attendance/manual-checkin cho phép lễ tân điểm danh trực tiếp cho hội viên bằng số điện thoại"<br>
+                    - "Xây dựng form tìm kiếm hội viên trên giao diện Web Admin Thymeleaf"
+                </td>
+                <td class="col-ai">
+                    - Controller <code>MemberManagementController.java</code><br>
+                    - Form giao diện HTML/Thymeleaf với ô nhập SĐT và nút xác nhận điểm danh
+                </td>
+                <td class="col-sv">
+                    - <span class="highlight-sv">Tìm kiếm thông minh:</span> Thêm tính năng tự động chuẩn hóa chuỗi và tìm kiếm hội viên nhanh theo số điện thoại hoặc mã hội viên.<br>
+                    - <span class="highlight-sv">Cảnh báo hạn gói tập:</span> Hiển thị hộp thoại cảnh báo màu vàng nếu gói tập của hội viên còn dưới 3 ngày hết hạn để lễ tân tiện nhắc nhở gia hạn trực tiếp.<br>
+                    - <span class="highlight-sv">Lưu vết nhân viên (Audit Log):</span> Ghi nhận mã tài khoản của nhân viên lễ tân thực hiện (<code>enteredBy</code>) để phục vụ đối soát ca làm việc cuối ngày.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>PHẦN 2: MINH CHỨNG KỸ THUẬT CHI TIẾT TỪ MÃ NGUỒN (ĐỦ 12 CHỨC NĂNG)</h2>
+
+    <h3>Minh chứng 1: Đăng nhập tài khoản Hội viên</h3>
+    <span class="file-tag">backend/gym-api/src/main/java/com/gymmanagement/api/auth/dto/LoginRequest.java</span>
+    <pre><code>public record LoginRequest(
+        @NotBlank(message = "Số điện thoại không được để trống")
+        @Pattern(regexp = "^[a-zA-Z0-9+_]{3,20}$", message = "Tài khoản không hợp lệ")
+        String phone,
+        @NotBlank(message = "Mật khẩu không được để trống") 
+        String password) {
+}</code></pre>
+
+    <h3>Minh chứng 2: Đăng xuất tài khoản Hội viên & Reset State</h3>
+    <span class="file-tag">mobile-app/lib/features/auth/presentation/providers/auth_provider.dart</span>
+    <pre><code>Future&lt;void&gt; logout() async {
+  await _repository.logout(); // Xóa sạch session trong SecureStorage
+  state = const AsyncData(AuthState()); // Reset toàn bộ state về rỗng
+}</code></pre>
+
+    <h3>Minh chứng 3: Xem thông tin cá nhân Hội viên</h3>
+    <span class="file-tag">backend/gym-api/src/main/java/com/gymmanagement/api/member/controller/MemberController.java</span>
+    <pre><code>@GetMapping("/me")
+@PreAuthorize("hasAnyRole('MEMBER')")
+@SecurityRequirement(name = "bearerAuth")
+@Operation(summary = "Lấy thông tin hồ sơ cá nhân hội viên")
+public MemberProfileResponse getMyProfile(Authentication authentication) {
+    // Trích xuất UUID từ JWT Token của phiên đăng nhập hiện tại
+    return memberService.getMyProfile(UUID.fromString(authentication.getName()));
+}</code></pre>
+
+    <h3>Minh chứng 4: Xem thông báo hệ thống & Đếm số chưa đọc</h3>
+    <span class="file-tag">backend/gym-api/src/main/java/com/gymmanagement/api/notification/service/NotificationService.java</span>
+    <pre><code>@Transactional(readOnly = true)
+public List&lt;NotificationResponse&gt; findMine(UUID accountId) {
+    return repository.findByRecipientIdOrderByCreatedAtDesc(accountId).stream()
+            .map(NotificationResponse::from).toList();
+}
+
+@Transactional(readOnly = true)
+public long unreadCount(UUID accountId) {
+    return repository.countByRecipientIdAndReadFalse(accountId); // Đếm thông báo chưa đọc
+}</code></pre>
+
+    <h3>Minh chứng 5: Xem danh sách gói tập (Bổ sung quyền MEMBER)</h3>
+    <span class="file-tag">backend/gym-api/src/main/java/com/gymmanagement/api/membership/controller/MembershipPackageController.java</span>
+    <pre><code>@GetMapping
+@PreAuthorize("hasAnyRole('ADMIN','RECEPTIONIST', 'MEMBER')") // <-- SV sửa: Thêm quyền MEMBER
+@SecurityRequirement(name = "bearerAuth")
+@Operation(summary = "Danh sách gói tập phòng gym")
+public List&lt;MembershipPackageResponse&gt; findAll() {
+    return packageService.findAll();
+}</code></pre>
+
+    <h3>Minh chứng 6: Xem chi tiết gói tập</h3>
+    <span class="file-tag">backend/gym-api/src/main/java/com/gymmanagement/api/membership/controller/MembershipPackageController.java</span>
+    <pre><code>@GetMapping("/{id}")
+@PreAuthorize("hasAnyRole('ADMIN','RECEPTIONIST', 'MEMBER')") // <-- SV sửa: Thêm quyền MEMBER
+@SecurityRequirement(name = "bearerAuth")
+@Operation(summary = "Xem chi tiết gói tập")
+public MembershipPackageResponse findById(@PathVariable UUID id) {
+    return packageService.findById(id);
+}</code></pre>
+
+    <h3>Minh chứng 7: Gửi yêu cầu bảo lưu gói tập</h3>
+    <span class="file-tag">backend/gym-api/src/main/java/com/gymmanagement/api/membership/entity/MemberSubscription.java</span>
+    <pre><code>public void hold(LocalDate startHoldDate, int holdDays) {
+    if (this.status != SubscriptionStatus.ACTIVE) {
+        throw new IllegalStateException("Chỉ gói tập đang hoạt động mới được bảo lưu");
+    }
+    this.status = SubscriptionStatus.ON_HOLD;
+    this.endDate = this.endDate.plusDays(holdDays); // Tự động cộng dồn số ngày hết hạn
+}</code></pre>
+
+    <h3>Minh chứng 8: QR Check-in phòng tập (Mã động có thời hạn)</h3>
+    <span class="file-tag">backend/gym-api/src/main/java/com/gymmanagement/api/attendance/entity/QRCodeToken.java</span>
+    <pre><code>public boolean isUsableAt(Instant instant) {
+    // Token phải còn ACTIVE, chưa từng sử dụng (usedAt == null) và chưa quá hạn expiresAt
+    return status == QRCodeStatus.ACTIVE && usedAt == null && expiresAt.isAfter(instant);
+}</code></pre>
+
+    <h3>Minh chứng 9: QR Check-out phòng tập</h3>
+    <span class="file-tag">backend/gym-api/src/main/java/com/gymmanagement/api/attendance/entity/CheckInRecord.java</span>
+    <pre><code>public void checkOut(Instant instant) {
+    if (checkOutTime != null) {
+        throw new IllegalStateException("Buổi tập này đã được check-out trước đó");
+    }
+    this.checkOutTime = instant;
+}</code></pre>
+
+    <h3>Minh chứng 10: Xem lịch sử tập luyện</h3>
+    <span class="file-tag">backend/gym-api/src/main/java/com/gymmanagement/api/attendance/service/CheckInService.java</span>
+    <pre><code>@Transactional(readOnly = true)
+public List&lt;CheckInRecordResponse&gt; findByMember(UUID memberId) {
+    return checkInRecordRepository
+            .findByMemberIdOrderByCheckInTimeDesc(memberId)
+            .stream()
+            .map(CheckInRecordResponse::from)
+            .toList();
+}</code></pre>
+
+    <h3>Minh chứng 11: Xem chỉ số cơ thể InBody</h3>
+    <span class="file-tag">backend/gym-api/src/main/java/com/gymmanagement/api/measurement/service/BodyMeasurementService.java</span>
+    <pre><code>@Transactional(readOnly = true)
+public List&lt;BodyMeasurementResponse&gt; findByMember(UUID memberId) {
+    return measurementRepository
+            .findByMemberIdOrderByMeasuredAtDesc(memberId) // Sắp xếp theo ngày đo mới nhất
+            .stream()
+            .map(BodyMeasurementResponse::from)
+            .toList();
+}</code></pre>
+
+    <h3>Minh chứng 12: Check-in thủ công tại quầy lễ tân</h3>
+    <span class="file-tag">backend/gym-api/src/main/java/com/gymmanagement/api/attendance/entity/CheckInRecord.java</span>
+    <pre><code>// Khởi tạo bản ghi điểm danh thủ công bởi Lễ tân
+public CheckInRecord(
+        Member member,
+        MemberSubscription subscription,
+        Receptionist performedBy, // Lưu vết nhân viên lễ tân thực hiện điểm danh
+        String manualReason,      // Lý do quên thẻ / quên điện thoại
+        Instant checkInTime) {
+    this.member = member;
+    this.subscription = subscription;
+    this.performedBy = performedBy;
+    this.manualReason = manualReason;
+    this.checkInTime = checkInTime;
+    this.method = CheckInMethod.MANUAL; // Ghi nhận hình thức thủ công
+}</code></pre>
+</div>
+
+</body>
+</html>

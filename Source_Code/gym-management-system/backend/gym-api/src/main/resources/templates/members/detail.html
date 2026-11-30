@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${member.fullName} + ' - PulseFit'">Chi tiết hội viên</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('members')}"></aside>
+  <main class="app-main">
+    <header class="content-header compact">
+      <div><a class="back-link" th:href="${basePath + '/members'}">← Danh sách hội viên</a><h1>Chi tiết hội viên</h1></div>
+      <a class="primary-button content-header__action" th:href="${basePath + '/members/' + member.id + '/edit'}">Chỉnh sửa hồ sơ</a>
+    </header>
+    <div th:if="${successMessage}" class="alert alert--success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert--error" th:text="${errorMessage}"></div>
+
+    <section class="member-profile-card">
+      <div class="profile-heading">
+        <div class="profile-avatar"><img th:if="${member.avatarUrl != null}" th:src="${member.avatarUrl}" alt="Ảnh hội viên"><span th:unless="${member.avatarUrl != null}" th:text="${#strings.substring(member.fullName, 0, 1)}">H</span></div>
+        <div><h2 th:text="${member.fullName}">Họ tên</h2><p th:text="${member.phone}">SĐT</p><div class="profile-badges"><span class="status-badge" th:classappend="${' status-' + #strings.toLowerCase(member.accountStatus)}" th:text="${'Tài khoản: ' + accountStatusLabels[member.accountStatus]}"></span><span class="status-badge status-membership" th:classappend="${member.currentPackageStatus == 'ON_HOLD' ? ' status-on_hold' : (member.currentPackageName != null ? ' membership-active' : ' membership-no_package')}" th:text="${member.currentPackageStatus == 'ON_HOLD' ? 'Đang bảo lưu' : (member.currentPackageName != null ? 'Gói tập: ' + member.currentPackageName : 'Chưa có gói')}"></span></div></div>
+      </div>
+      <dl class="profile-details">
+        <div><dt>Email</dt><dd th:text="${member.email}">email</dd></div>
+        <div><dt>Ngày sinh</dt><dd th:text="${member.birthDate != null ? #temporals.format(member.birthDate, 'dd/MM/yyyy') : 'Chưa cập nhật'}"></dd></div>
+        <div><dt>Giới tính</dt><dd th:text="${member.gender == 'MALE' ? 'Nam' : member.gender == 'FEMALE' ? 'Nữ' : member.gender == 'OTHER' ? 'Khác' : 'Chưa cập nhật'}"></dd></div>
+        <div><dt>CCCD</dt><dd th:text="${member.citizenId != null ? member.citizenId : 'Chưa cập nhật'}"></dd></div>
+        <div class="span-2"><dt>Địa chỉ</dt><dd th:text="${member.address != null ? member.address : 'Chưa cập nhật'}"></dd></div>
+        <div class="span-2"><dt>Ghi chú</dt><dd th:text="${member.notes != null ? member.notes : 'Không có'}"></dd></div>
+        <div><dt>Ngày tạo hồ sơ</dt><dd th:text="${#temporals.format(member.createdAt, 'dd/MM/yyyy HH:mm')}"></dd></div>
+        <div><dt>Mật khẩu lần đầu</dt><dd th:text="${member.mustChangePassword ? 'Chưa đổi' : 'Đã đổi'}"></dd></div>
+      </dl>
+    </section>
+
+    <section th:if="${subscriptions != null}" class="member-section">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2 style="margin: 0;">Gói tập</h2>
+        <button type="button" class="primary-button" style="margin-top: 0; min-height: 38px; padding: 0 16px; font-size: 14px;" onclick="document.getElementById('addSubscriptionModal').showModal()">Đăng ký / gia hạn</button>
+      </div>
+      <p th:if="${#lists.isEmpty(subscriptions)}">Hội viên chưa đăng ký gói tập nào.</p>
+      <div th:unless="${#lists.isEmpty(subscriptions)}" class="table-card table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Tên gói</th><th>Thời hạn (ngày)</th><th>Ngày bắt đầu</th><th>Ngày kết thúc</th><th>Buổi PT còn lại</th><th>Trạng thái</th></tr></thead>
+          <tbody>
+            <tr th:each="sub : ${subscriptions}">
+              <td th:text="${sub.packageName()}"></td>
+              <td th:text="${sub.durationDays()}"></td>
+              <td th:text="${#temporals.format(sub.startDate(), 'dd/MM/yyyy')}"></td>
+              <td th:text="${#temporals.format(sub.endDate(), 'dd/MM/yyyy')}"></td>
+              <td th:text="${sub.remainingPtSessions()}"></td>
+              <td><span class="status-badge" th:classappend="${' status-' + #strings.toLowerCase(sub.status())}" th:text="${subscriptionStatusLabels[sub.status()] != null ? subscriptionStatusLabels[sub.status()] : sub.status()}"></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section th:if="${checkIns != null}" class="member-section">
+      <h2>Lịch sử tập</h2>
+      <p th:if="${#lists.isEmpty(checkIns)}">Chưa có lịch sử check-in.</p>
+      <div th:unless="${#lists.isEmpty(checkIns)}" class="table-card table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Thời gian vào</th><th>Thời gian ra</th><th>Phương thức</th><th>Gói tập</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+            <tr th:each="ci : ${checkIns}">
+              <td th:text="${#temporals.format(ci.checkInTime(), 'dd/MM/yyyy HH:mm')}"></td>
+              <td th:text="${ci.checkOutTime() != null ? #temporals.format(ci.checkOutTime(), 'dd/MM/yyyy HH:mm') : 'Đang tập'}"></td>
+              <td th:text="${ci.method()}"></td>
+              <td th:text="${ci.packageName()}"></td>
+              <td th:text="${ci.manualReason() != null ? ci.manualReason() : '-'}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section th:if="${measurements != null}" class="member-section">
+      <h2>Chỉ số cơ thể</h2>
+      <p th:if="${#lists.isEmpty(measurements)}">Chưa có dữ liệu chỉ số cơ thể.</p>
+      <div th:unless="${#lists.isEmpty(measurements)}" class="table-card table-scroll">
+        <table class="data-table">
+          <thead><tr><th>Ngày đo</th><th>Cân nặng (kg)</th><th>% Mỡ</th><th>Cơ (kg)</th><th>% Nước</th><th>% Protein</th><th>Người đo</th><th>Ghi chú</th></tr></thead>
+          <tbody>
+            <tr th:each="m : ${measurements}">
+              <td th:text="${#temporals.format(m.measuredAt(), 'dd/MM/yyyy')}"></td>
+              <td th:text="${m.weightKg()}"></td>
+              <td th:text="${m.bodyFatPercent()}"></td>
+              <td th:text="${m.muscleMassKg()}"></td>
+              <td th:text="${m.bodyWaterPercent()}"></td>
+              <td th:text="${m.proteinPercent()}"></td>
+              <td th:text="${m.trainerName()}"></td>
+              <td th:text="${m.note() != null ? m.note() : '-'}"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="management-actions">
+      <div><h2>Quản lý trạng thái</h2><p>Khóa tài khoản vi phạm hoặc kết thúc bảo lưu sớm để kích hoạt lại gói tập.</p></div>
+      <div class="action-buttons">
+        <form th:if="${member.currentPackageStatus == 'ON_HOLD'}"
+              th:action="${basePath + '/members/' + member.id + '/hold/end-early'}" method="post"
+              onsubmit="return confirm('Kết thúc bảo lưu ngay hôm nay? Gói tập sẽ hoạt động lại và ngày hết hạn được tính theo số ngày bảo lưu thực tế.');">
+          <button class="secondary-button" type="submit">Kết thúc bảo lưu sớm</button>
+        </form>
+        <form th:if="${isAdmin}" th:action="${basePath + '/members/' + member.id + '/lock-status'}" method="post">
+          <input type="hidden" name="locked" th:value="${member.accountStatus != 'LOCKED'}">
+          <button th:class="${member.accountStatus == 'LOCKED' ? 'secondary-button' : 'danger-button danger-button--soft'}" type="submit" th:text="${member.accountStatus == 'LOCKED' ? 'Mở khóa tài khoản' : 'Khóa tài khoản'}"></button>
+        </form>
+      </div>
+    </section>
+
+    <dialog id="addSubscriptionModal" class="modal">
+      <div class="modal-content">
+        <h3 style="margin-top: 0; margin-bottom: 8px; font-size: 18px;">Đăng ký / gia hạn gói tập</h3>
+        <p style="margin:0 0 16px;color:var(--muted);font-size:13px;">Gói được chọn sẽ thay thế gói hiện tại và tính thời hạn từ ngày bắt đầu.</p>
+        <form th:action="${basePath + '/members/' + member.id + '/subscriptions'}" method="post" style="display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Chọn gói tập <span style="color: #d64242;">*</span></label>
+            <select name="packageId" required style="width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft);">
+              <option value="" disabled selected>-- Chọn gói tập --</option>
+              <option th:each="pkg : ${packages}" 
+                      th:value="${pkg.id()}" 
+                      th:text="${pkg.name() + ' (' + pkg.durationDays() + ' ngày - ' + #numbers.formatDecimal(pkg.price(), 0, 'COMMA', 0, 'POINT') + 'đ)'}">
+              </option>
+            </select>
+          </div>
+          <div>
+            <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Ngày bắt đầu</label>
+            <input type="date" name="startDate" th:value="${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}" th:min="${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}" style="width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft);">
+            <small style="color: var(--muted); font-size: 12px; margin-top: 4px; display: block;">Mặc định là ngày hôm nay nếu để trống</small>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px;">
+            <button type="button" class="secondary-button" onclick="document.getElementById('addSubscriptionModal').close()">Hủy</button>
+            <button type="submit" class="primary-button" style="margin-top: 0; min-height: 40px;">Xác nhận</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+  </main>
+</div>
+</body>
+</html>

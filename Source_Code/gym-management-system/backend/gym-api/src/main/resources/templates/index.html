@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${heading} + ' - PulseFit'">PulseFit</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('dashboard')}"></aside>
+  <main class="app-main">
+    <header class="content-header">
+      <div><span class="eyebrow">PulseFit Management</span><h1 th:text="${heading}">Tổng quan</h1></div>
+      <form class="dashboard-logout" th:action="@{/logout}" method="post">
+        <button class="secondary-button" type="submit">
+          <svg aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#logout'"></use></svg>
+          <span>Đăng xuất</span>
+        </button>
+      </form>
+    </header>
+    <section class="overview-grid" th:classappend="${isAdmin} ? ' overview-grid--admin' : ' overview-grid--staff'">
+      <a class="overview-card" th:if="${isAdmin}" th:href="${basePath + '/reports/revenue'}">
+        <span class="overview-card__icon">▥</span>
+        <div><small>Báo cáo</small><strong>Báo cáo thống kê</strong><p>Theo dõi số liệu kinh doanh và hiệu quả hoạt động.</p></div>
+      </a>
+      <a class="overview-card" th:href="${basePath + '/members'}">
+        <span class="overview-card__icon"><svg aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#members'"></use></svg></span>
+        <div><small>Hội viên</small><strong>Quản lý hồ sơ</strong><p>Tạo mới, tra cứu và cập nhật thông tin hội viên.</p></div>
+      </a>
+      <a class="overview-card" th:if="${isAdmin}" th:href="${basePath + '/trainers'}">
+        <span class="overview-card__icon"><svg aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#trainer'"></use></svg></span>
+        <div><small>Huấn luyện viên</small><strong>Quản lý tài khoản PT</strong><p>Tạo tài khoản và hồ sơ chuyên môn cho huấn luyện viên.</p></div>
+      </a>
+      <a class="overview-card" th:href="${basePath + '/packages'}">
+        <span class="overview-card__icon"><svg aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#package'"></use></svg></span>
+        <div><small>Gói tập</small><strong th:text="${isAdmin} ? 'Quản lý gói tập' : 'Đăng ký và gia hạn'">Quản lý gói tập</strong><p th:text="${isAdmin} ? 'Theo dõi gói tập và thời hạn sử dụng.' : 'Đăng ký hoặc gia hạn gói tập trực tiếp cho hội viên.'">Theo dõi gói tập.</p></div>
+      </a>
+      <a class="overview-card" th:if="${isAdmin}" th:href="${basePath + '/schedule'}">
+        <span class="overview-card__icon"><svg aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#schedule'"></use></svg></span>
+        <div><small>Lịch tập</small><strong>Lịch dạy PT toàn cơ sở</strong><p>Xem tổng hợp lịch dạy PT theo ngày và theo tuần.</p></div>
+      </a>
+      <a class="overview-card" th:href="${basePath + '/operations'}">
+        <span class="overview-card__icon"><svg aria-hidden="true"><use th:href="@{/images/app-icons.svg} + '#operations'"></use></svg></span>
+        <div>
+          <small>Vận hành trực tiếp</small>
+          <strong>Giám sát Check-in/Out</strong>
+          <p class="overview-card__live" th:if="${opsStats != null}">
+            <span>Hôm nay <strong th:text="${opsStats.todayCheckIns()} + ' lượt'">0 lượt</strong></span>
+          </p>
+          <p th:unless="${opsStats != null}">Theo dõi lưu lượng hội viên tại các cửa/khu vực theo thời gian thực.</p>
+        </div>
+      </a>
+      <a class="overview-card" th:unless="${isAdmin}" th:href="${basePath + '/access-scan'}">
+        <span class="overview-card__icon">⌗</span>
+        <div><small>Kiểm soát cửa</small><strong>Quét QR ra vào</strong><p>Xác thực mã QR của hội viên và huấn luyện viên tại quầy lễ tân.</p></div>
+      </a>
+    </section>
+  </main>
+</div>
+</body>
+</html>

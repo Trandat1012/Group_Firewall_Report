@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${editing} ? 'Chỉnh sửa gói tập - PulseFit' : 'Thêm gói tập - PulseFit'">Gói tập - PulseFit</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="app-page">
+<div class="app-shell">
+  <aside th:replace="~{fragments/sidebar :: sidebar('packages')}"></aside>
+  <main class="app-main">
+    <header class="content-header compact">
+      <div>
+        <a class="back-link" th:href="@{/{portal}/packages(portal=${portal})}">← Quay lại</a>
+        <h1 th:text="${editing} ? 'Chỉnh sửa gói tập' : 'Thêm gói tập mới'">Thêm gói tập mới</h1>
+        <p th:text="${editing} ? 'Cập nhật thông tin, quyền lợi và giá bán của gói tập.' : 'Tạo một gói tập hoặc dịch vụ mới cho phòng gym.'">Thông tin gói tập.</p>
+      </div>
+    </header>
+
+    <form class="member-form" th:action="${formAction}" th:object="${packagePayload}" method="post">
+      <div th:if="${errorMessage}" class="alert alert--error" th:text="${errorMessage}"></div>
+
+      <section class="form-section">
+        <div class="form-section__heading">
+          <h2>Thông tin gói tập</h2>
+          <p>Các trường có dấu * là bắt buộc.</p>
+        </div>
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Mã gói *</span>
+            <input th:field="*{packageCode}" maxlength="30" placeholder="VD: BASIC01" required>
+          </label>
+          <label class="form-field">
+            <span>Tên gói tập *</span>
+            <input th:field="*{name}" maxlength="150" placeholder="VD: Gói Cơ Bản 1 Tháng" required>
+          </label>
+          <label class="form-field">
+            <span>Thời hạn (ngày) *</span>
+            <input th:field="*{durationDays}" type="number" min="1" placeholder="30" required>
+          </label>
+          <label class="form-field">
+            <span>Giá bán (VNĐ) *</span>
+            <input th:field="*{price}" type="number" min="0" step="1000" placeholder="500000" required>
+          </label>
+          <label class="form-field">
+            <span>Số buổi PT đi kèm *</span>
+            <input th:field="*{ptSessionsIncluded}" type="number" min="0" placeholder="0" required>
+          </label>
+          <label class="form-field span-2">
+            <span>Mô tả chi tiết *</span>
+            <textarea th:field="*{description}" rows="4" maxlength="2000" placeholder="Nhập mô tả về quyền lợi của gói tập..." required></textarea>
+          </label>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <a class="secondary-link" th:href="@{/{portal}/packages(portal=${portal})}">Hủy</a>
+        <button class="primary-button" type="submit" th:text="${editing} ? 'Lưu thay đổi' : 'Lưu gói tập'">Lưu gói tập</button>
+      </div>
+    </form>
+  </main>
+</div>
+</body>
+</html>

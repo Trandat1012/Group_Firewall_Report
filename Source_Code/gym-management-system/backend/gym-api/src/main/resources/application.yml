@@ -1,0 +1,116 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: gym-api
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  config:
+    # Spring Boot does not load .env files by default. The first location supports
+    # running from backend/gym-api; the second supports running from the repo root.
+    import:
+      - optional:file:../../.env[.properties]
+      - optional:file:.env[.properties]
+      - optional:classpath:application-local-secrets.yml
+
+  thymeleaf:
+    cache: ${THYMELEAF_CACHE:true}
+
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 7d
+          cache-public: true
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${GYM_DB_NAME:gym_db}?sslMode=${MYSQL_SSL_MODE:PREFERRED}&serverTimezone=UTC&characterEncoding=UTF-8&useLocalSessionState=true&useLocalTransactionState=true&elideSetAutoCommits=true&cachePrepStmts=true&prepStmtCacheSize=250&prepStmtCacheSqlLimit=2048&useServerPrepStmts=true&tcpKeepAlive=true}
+    username: ${SPRING_DATASOURCE_USERNAME:${MYSQL_USER:gym_user}}
+    password: ${SPRING_DATASOURCE_PASSWORD:${MYSQL_PASSWORD:}}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 10
+      idle-timeout: 300000
+      keepalive-time: 120000
+      max-lifetime: 600000
+      connection-timeout: 10000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        default_batch_fetch_size: 30
+        jdbc:
+          time_zone: UTC
+
+  mail:
+    host: ${SPRING_MAIL_HOST:localhost}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+management:
+  health:
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+gym:
+  api-base-url: ${GYM_API_BASE_URL:http://localhost:8081}
+  cors:
+    allowed-origin-patterns: ${GYM_CORS_ALLOWED_ORIGIN_PATTERNS:http://localhost:*,http://10.0.2.2:*,http://127.0.0.1:*,http://192.168.*:*}
+
+member:
+  avatar-directory: ${MEMBER_AVATAR_DIRECTORY:./data/member-avatars}
+  avatar-public-prefix: ${MEMBER_AVATAR_PUBLIC_PREFIX:/uploads/member-avatars}
+
+auth:
+  jwt:
+    # Public fallback for the dev/local setup. Override it in production.
+    secret: ${AUTH_JWT_SECRET:${JWT_SECRET:pulsefit-public-development-jwt-signing-key-2026}}
+    access-expiration-ms: ${AUTH_JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${AUTH_JWT_REFRESH_EXPIRATION_MS:604800000}
+
+mail:
+  delivery: ${MAIL_DELIVERY:console}
+
+vnpay:
+  tmn-code: ${VNPAY_TMN_CODE:PGKT4W95}
+  hash-secret: ${VNPAY_HASH_SECRET:IWMSWGYRQSJWSPXZMBKNMWYZMZTPQVRK}
+  pay-url: ${VNPAY_PAY_URL:https://sandbox.vnpayment.vn/paymentv2/vpcpay.html}
+  return-url: ${VNPAY_RETURN_URL:http://10.0.2.2:8081/api/v1/payments/vnpay/return}
+
+gemini:
+  api:
+    # Keep the key only in .env or the deployment secret store, never in source control.
+    key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+
